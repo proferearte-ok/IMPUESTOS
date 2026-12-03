@@ -771,6 +771,24 @@
       background: var(--surface-container-low);
     }
 
+    .btn-clear-history {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      gap: 6px;
+    }
+
+    .btn-clear-history:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-clear-history:not(:disabled):hover {
+      background: rgba(204, 0, 0, 0.08);
+      border-color: rgba(204, 0, 0, 0.35);
+      color: var(--danger);
+    }
+
     /* ===== NOTES ===== */
     .notes-list {
       display: flex;
@@ -1070,7 +1088,9 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Historial de cálculos</h2>
-            <button type="button" class="btn-secondary" id="btnClearCalcHistory" onclick="clearCalcHistory()" style="display: none; padding: 6px 12px; font-size: 12px;">Limpiar</button>
+            <button type="button" class="btn-secondary btn-clear-history" id="btnClearCalcHistory" onclick="clearCalcHistory()" disabled>
+              <span class="material-symbols-outlined" style="font-size: 16px;">delete_sweep</span> Borrar historial
+            </button>
           </div>
           <div id="calcHistory" style="max-height: 400px; overflow-y: auto;">
             <div class="empty-state" style="padding: 40px 20px;">
@@ -1597,8 +1617,18 @@
     }
 
     function clearCalcHistory() {
+      if (!state.calcHistory.length) return;
       state.calcHistory = [];
       try { localStorage.removeItem('calcHistory'); } catch (e) {}
+      renderCalcHistory();
+      showToast('Historial borrado', 'info');
+    }
+
+    function deleteCalcHistoryItem(idx, e) {
+      if (e) e.stopPropagation();
+      if (idx < 0 || idx >= state.calcHistory.length) return;
+      state.calcHistory.splice(idx, 1);
+      saveCalcHistory();
       renderCalcHistory();
     }
 
@@ -1615,7 +1645,7 @@
     function renderCalcHistory() {
       const el = document.getElementById('calcHistory');
       const clearBtn = document.getElementById('btnClearCalcHistory');
-      if (clearBtn) clearBtn.style.display = state.calcHistory.length ? 'inline-flex' : 'none';
+      if (clearBtn) clearBtn.disabled = state.calcHistory.length === 0;
       if (!state.calcHistory.length) {
         el.innerHTML = `<div class="empty-state" style="padding: 40px 20px;">
           <span class="material-symbols-outlined">history</span>
@@ -1631,7 +1661,12 @@
             <div class="tabular-nums" style="font-size: 13px; color: var(--on-surface-muted);">${escapeHtml(item.expr)}</div>
             <div class="tabular-nums" style="font-size: 16px; font-weight: 600; color: var(--on-surface);">${escapeHtml(item.result)}</div>
           </div>
-          <span class="tabular-nums" style="font-size: 11px; color: var(--on-surface-muted);">${escapeHtml(item.time)}</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="tabular-nums" style="font-size: 11px; color: var(--on-surface-muted);">${escapeHtml(item.time)}</span>
+            <button type="button" class="btn-icon danger" onclick="deleteCalcHistoryItem(${realIdx}, event)" aria-label="Eliminar cálculo" title="Eliminar cálculo">
+              <span class="material-symbols-outlined" style="font-size: 16px;">close</span>
+            </button>
+          </div>
         </div>`;
       }).join('');
     }
