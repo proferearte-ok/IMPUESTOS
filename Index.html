@@ -619,63 +619,78 @@
     }
 
     /* ===== CALCULADORA ===== */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: start;
+    }
+
     .calculator {
       background: var(--surface-container-lowest);
       border: 1px solid var(--outline-variant);
-      border-radius: 14px;
+      border-radius: 20px;
       padding: 20px;
+      width: 100%;
       max-width: 360px;
     }
 
     .calc-display {
-      background: var(--surface-container-high);
+      background: var(--surface-container-low);
       border: 1px solid var(--outline-variant);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 16px 18px;
       margin-bottom: 16px;
       text-align: right;
-      min-height: 60px;
+      min-height: 92px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      gap: 4px;
     }
 
     .calc-expression {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--on-surface-muted);
       min-height: 20px;
-      margin-bottom: 4px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
     }
 
     .calc-result {
-      font-size: 28px;
-      font-weight: 600;
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       color: var(--on-surface);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: inherit;
       font-variant-numeric: tabular-nums;
       word-break: break-all;
     }
 
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .calc-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      aspect-ratio: 1;
-      border-radius: 10px;
+      width: 100%;
+      height: 54px;
+      border-radius: 12px;
       border: 1px solid var(--outline-variant);
       background: var(--surface-container-lowest);
       color: var(--on-surface);
+      font-family: inherit;
       font-size: 18px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+      user-select: none;
+      transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1), transform 80ms ease;
     }
 
     .calc-btn:hover {
@@ -684,13 +699,14 @@
     }
 
     .calc-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.97);
     }
 
     .calc-btn.operator {
       background: var(--primary-container);
-      color: var(--on-primary-container);
+      color: var(--primary);
       border-color: transparent;
+      font-size: 19px;
       font-weight: 600;
     }
 
@@ -700,10 +716,10 @@
     }
 
     .calc-btn.equals {
-      grid-column: span 2;
       background: var(--primary);
       color: var(--on-primary);
       border-color: transparent;
+      font-size: 20px;
       font-weight: 600;
     }
 
@@ -712,13 +728,47 @@
     }
 
     .calc-btn.clear {
+      background: var(--surface-container-low);
       color: var(--danger);
-      border-color: rgba(204, 0, 0, 0.3);
+      border-color: rgba(204, 0, 0, 0.28);
+      font-size: 15px;
+      font-weight: 600;
     }
 
     .calc-btn.clear:hover {
-      background: rgba(204, 0, 0, 0.1);
+      background: rgba(204, 0, 0, 0.08);
       border-color: var(--danger);
+    }
+
+    .calc-btn.utility {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    .calc-btn.utility:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .calc-history-row {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(197, 196, 219, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .calc-history-row:last-child {
+      border-bottom: none;
+    }
+
+    .calc-history-row:hover {
+      background: var(--surface-container-low);
     }
 
     /* ===== NOTES ===== */
@@ -839,7 +889,9 @@
       .pill-nav { width: 100%; }
       .pill-btn { flex: 1; justify-content: center; padding: 10px 8px; font-size: 13px; }
       .pill-btn .material-symbols-outlined { display: none; }
-      .calc-btn { font-size: 16px; }
+      .calc-layout { grid-template-columns: 1fr; }
+      .calculator { max-width: 100%; }
+      .calc-btn { font-size: 17px; height: 52px; }
     }
 
     @media (max-width: 480px) {
@@ -1014,9 +1066,12 @@
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start;">
+      <div class="calc-layout">
         <div class="card">
-          <h2 class="card-title">Historial de cálculos</h2>
+          <div class="card-header">
+            <h2 class="card-title">Historial de cálculos</h2>
+            <button type="button" class="btn-secondary" id="btnClearCalcHistory" onclick="clearCalcHistory()" style="display: none; padding: 6px 12px; font-size: 12px;">Limpiar</button>
+          </div>
           <div id="calcHistory" style="max-height: 400px; overflow-y: auto;">
             <div class="empty-state" style="padding: 40px 20px;">
               <span class="material-symbols-outlined">history</span>
@@ -1031,29 +1086,29 @@
             <div class="calc-result" id="calcResult" aria-live="assertive">0</div>
           </div>
           <div class="calc-grid">
-            <button class="calc-btn clear" onclick="calcClear()" aria-label="Limpiar todo"><span class="material-symbols-outlined">backspace</span></button>
-            <button class="calc-btn clear" onclick="calcBackspace()" aria-label="Borrar último dígito"><span class="material-symbols-outlined">delete</span></button>
-            <button class="calc-btn operator" onclick="calcAppend('%')" aria-label="Porcentaje">%</button>
-            <button class="calc-btn operator" onclick="calcAppend('/')" aria-label="Dividir">÷</button>
+            <button type="button" class="calc-btn clear" onclick="calcClear()" aria-label="Limpiar todo">AC</button>
+            <button type="button" class="calc-btn utility" onclick="calcBackspace()" aria-label="Borrar último dígito"><span class="material-symbols-outlined">backspace</span></button>
+            <button type="button" class="calc-btn operator" onclick="calcAppend('%')" aria-label="Porcentaje">%</button>
+            <button type="button" class="calc-btn operator" onclick="calcAppend('/')" aria-label="Dividir">÷</button>
 
-            <button class="calc-btn" onclick="calcAppend('7')" aria-label="7">7</button>
-            <button class="calc-btn" onclick="calcAppend('8')" aria-label="8">8</button>
-            <button class="calc-btn" onclick="calcAppend('9')" aria-label="9">9</button>
-            <button class="calc-btn operator" onclick="calcAppend('*')" aria-label="Multiplicar">×</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('7')" aria-label="7">7</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('8')" aria-label="8">8</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('9')" aria-label="9">9</button>
+            <button type="button" class="calc-btn operator" onclick="calcAppend('*')" aria-label="Multiplicar">×</button>
 
-            <button class="calc-btn" onclick="calcAppend('4')" aria-label="4">4</button>
-            <button class="calc-btn" onclick="calcAppend('5')" aria-label="5">5</button>
-            <button class="calc-btn" onclick="calcAppend('6')" aria-label="6">6</button>
-            <button class="calc-btn operator" onclick="calcAppend('-')" aria-label="Restar">−</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('4')" aria-label="4">4</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('5')" aria-label="5">5</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('6')" aria-label="6">6</button>
+            <button type="button" class="calc-btn operator" onclick="calcAppend('-')" aria-label="Restar">−</button>
 
-            <button class="calc-btn" onclick="calcAppend('1')" aria-label="1">1</button>
-            <button class="calc-btn" onclick="calcAppend('2')" aria-label="2">2</button>
-            <button class="calc-btn" onclick="calcAppend('3')" aria-label="3">3</button>
-            <button class="calc-btn operator" onclick="calcAppend('+')" aria-label="Sumar">+</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('1')" aria-label="1">1</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('2')" aria-label="2">2</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('3')" aria-label="3">3</button>
+            <button type="button" class="calc-btn operator" onclick="calcAppend('+')" aria-label="Sumar">+</button>
 
-            <button class="calc-btn" onclick="calcAppend('0')" aria-label="0" style="grid-column: span 2;">0</button>
-            <button class="calc-btn" onclick="calcAppend('.')" aria-label="Punto decimal">.</button>
-            <button class="calc-btn equals" onclick="calcEquals()" aria-label="Calcular resultado">=</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('0')" aria-label="0" style="grid-column: span 2;">0</button>
+            <button type="button" class="calc-btn" onclick="calcAppend('.')" aria-label="Punto decimal">.</button>
+            <button type="button" class="calc-btn equals" onclick="calcEquals()" aria-label="Calcular resultado">=</button>
           </div>
         </div>
       </div>
@@ -1541,8 +1596,26 @@
       try { localStorage.setItem('calcHistory', JSON.stringify(state.calcHistory.slice(-50))); } catch (e) {}
     }
 
+    function clearCalcHistory() {
+      state.calcHistory = [];
+      try { localStorage.removeItem('calcHistory'); } catch (e) {}
+      renderCalcHistory();
+    }
+
+    function useCalcHistoryItem(idx) {
+      const item = state.calcHistory[idx];
+      if (!item) return;
+      const numeric = parseAmount(item.result);
+      state.calcExpression = String(numeric);
+      const expr = state.calcExpression.split('*').join('×').split('/').join('÷');
+      document.getElementById('calcExpression').textContent = expr;
+      document.getElementById('calcResult').textContent = fmtNum(numeric);
+    }
+
     function renderCalcHistory() {
       const el = document.getElementById('calcHistory');
+      const clearBtn = document.getElementById('btnClearCalcHistory');
+      if (clearBtn) clearBtn.style.display = state.calcHistory.length ? 'inline-flex' : 'none';
       if (!state.calcHistory.length) {
         el.innerHTML = `<div class="empty-state" style="padding: 40px 20px;">
           <span class="material-symbols-outlined">history</span>
@@ -1551,14 +1624,16 @@
         </div>`;
         return;
       }
-      el.innerHTML = state.calcHistory.slice().reverse().map(item => `
-        <div style="padding: 12px; border-bottom: 1px solid var(--outline-variant); display: flex; justify-content: space-between; align-items: center;">
+      el.innerHTML = state.calcHistory.slice().reverse().map((item, revIdx) => {
+        const realIdx = state.calcHistory.length - 1 - revIdx;
+        return `<div class="calc-history-row" onclick="useCalcHistoryItem(${realIdx})" title="Click para reutilizar resultado">
           <div>
-            <div style="font-size: 13px; color: var(--on-surface-muted); font-family: monospace;">${escapeHtml(item.expr)}</div>
-            <div style="font-size: 16px; font-weight: 600; color: var(--on-surface); font-family: monospace;">${escapeHtml(item.result)}</div>
+            <div class="tabular-nums" style="font-size: 13px; color: var(--on-surface-muted);">${escapeHtml(item.expr)}</div>
+            <div class="tabular-nums" style="font-size: 16px; font-weight: 600; color: var(--on-surface);">${escapeHtml(item.result)}</div>
           </div>
-          <span style="font-size: 11px; color: var(--on-surface-muted);">${escapeHtml(item.time)}</span>
-        </div>`).join('');
+          <span class="tabular-nums" style="font-size: 11px; color: var(--on-surface-muted);">${escapeHtml(item.time)}</span>
+        </div>`;
+      }).join('');
     }
 
     function safeEvalCalc(raw) {
