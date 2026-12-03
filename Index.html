@@ -315,6 +315,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
     }
 
@@ -323,6 +325,49 @@
       font-weight: 600;
       color: var(--on-surface);
       margin: 0;
+    }
+
+    /* ===== FILTROS IMPUESTOS ===== */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .filter-count {
+      font-size: 11px;
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
     }
 
     /* ===== STATS GRID ===== */
@@ -338,6 +383,21 @@
       border: 1px solid var(--outline-variant);
       border-radius: 14px;
       padding: 20px;
+    }
+
+    .stat-card.clickable {
+      cursor: pointer;
+      transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .stat-card.clickable:hover {
+      border-color: var(--outline);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-card.clickable.active-filter {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
     }
 
     .stat-label {
@@ -993,21 +1053,30 @@
       </div>
 
       <div class="stats-grid" id="taxStats">
-        <div class="stat-card"><div class="stat-label">Pendientes</div><div class="stat-value warning" id="statPending">0</div></div>
-        <div class="stat-card"><div class="stat-label">Pagados</div><div class="stat-value positive" id="statPaid">0</div></div>
-        <div class="stat-card"><div class="stat-label">Vencidos sin pagar</div><div class="stat-value negative" id="statOverdue">0</div></div>
-        <div class="stat-card"><div class="stat-label">Total pendiente</div><div class="stat-value tabular-nums" id="statTotalPending">$0</div></div>
+        <div class="stat-card clickable" id="statCardPending" role="button" tabindex="0" onclick="toggleTaxFilter('SIN_PAGAR')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTaxFilter('SIN_PAGAR');}" title="Filtrar sin pagar"><div class="stat-label">Pendientes</div><div class="stat-value warning" id="statPending">0</div></div>
+        <div class="stat-card clickable" id="statCardPaid" role="button" tabindex="0" onclick="toggleTaxFilter('PAGADO')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTaxFilter('PAGADO');}" title="Filtrar pagados"><div class="stat-label">Pagados</div><div class="stat-value positive" id="statPaid">0</div></div>
+        <div class="stat-card clickable" id="statCardOverdue" role="button" tabindex="0" onclick="toggleTaxFilter('VENCIDO')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTaxFilter('VENCIDO');}" title="Filtrar vencidos sin pagar"><div class="stat-label">Vencidos sin pagar</div><div class="stat-value negative" id="statOverdue">0</div></div>
+        <div class="stat-card clickable" id="statCardTotalPending" role="button" tabindex="0" onclick="toggleTaxFilter('SIN_PAGAR')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTaxFilter('SIN_PAGAR');}" title="Filtrar sin pagar"><div class="stat-label">Total pendiente</div><div class="stat-value tabular-nums" id="statTotalPending">$0</div></div>
       </div>
 
       <div class="card">
-        <div class="card-header"><h2 class="card-title">Listado de impuestos</h2></div>
+        <div class="card-header">
+          <h2 class="card-title">Listado de impuestos</h2>
+          <div class="filter-bar" id="taxFilters" role="group" aria-label="Filtrar impuestos por estado">
+            <button type="button" class="filter-btn active" data-filter="TODOS" onclick="setTaxFilter('TODOS')">Todos <span class="filter-count" id="filterCountTodos">0</span></button>
+            <button type="button" class="filter-btn" data-filter="SIN_PAGAR" onclick="setTaxFilter('SIN_PAGAR')">Sin pagar <span class="filter-count" id="filterCountUnpaid">0</span></button>
+            <button type="button" class="filter-btn" data-filter="PENDIENTE" onclick="setTaxFilter('PENDIENTE')">Pendientes <span class="filter-count" id="filterCountPending">0</span></button>
+            <button type="button" class="filter-btn" data-filter="VENCIDO" onclick="setTaxFilter('VENCIDO')">Vencidos <span class="filter-count" id="filterCountOverdue">0</span></button>
+            <button type="button" class="filter-btn" data-filter="PAGADO" onclick="setTaxFilter('PAGADO')">Pagados <span class="filter-count" id="filterCountPaid">0</span></button>
+          </div>
+        </div>
         <div class="table-wrapper">
           <table id="taxTable" role="grid">
             <thead><tr><th scope="col">Impuesto</th><th scope="col">Vencimiento</th><th scope="col">Monto</th><th scope="col">Medio</th><th scope="col">Estado</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
             <tbody id="taxBody"></tbody>
           </table>
         </div>
-        <div class="empty-state" id="taxEmpty" style="display: none;"><span class="material-symbols-outlined">receipt_long</span><h3>No hay impuestos registrados</h3><p>Usa "Nuevo impuesto" para agregar el primero</p></div>
+        <div class="empty-state" id="taxEmpty" style="display: none;"><span class="material-symbols-outlined">receipt_long</span><h3 id="taxEmptyTitle">No hay impuestos registrados</h3><p id="taxEmptyDesc">Usa "Nuevo impuesto" para agregar el primero</p></div>
       </div>
     </section>
 
@@ -1137,7 +1206,7 @@
 
   <!-- ===== MODALES ===== -->
   <div class="modal-overlay" id="modalAddTax" role="dialog" aria-modal="true" aria-labelledby="modalAddTaxTitle">
-    <div class="modal"><div class="modal-header"><h2 class="modal-title" id="modalAddTaxTitle">Nuevo impuesto</h2><button class="modal-close" onclick="closeModal('modalAddTax')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><form id="formAddTax" onsubmit="return saveTax(event)"><div class="form-group"><label class="form-label" for="taxName">Nombre del impuesto *</label><input type="text" id="taxName" class="form-input" required autocomplete="off" list="taxSuggestions" placeholder="Ej: ARBA, IVA, Ganancias"><datalist id="taxSuggestions"></datalist></div><div class="form-row"><div class="form-group"><label class="form-label" for="taxDueDate">Vencimiento *</label><input type="date" id="taxDueDate" class="form-input" required></div><div class="form-group"><label class="form-label" for="taxAmount">Monto *</label><input type="number" id="taxAmount" class="form-input" required step="0.01" min="0" placeholder="0.00"></div></div><div class="form-group"><label class="form-label" for="taxMedium">Medio de pago *</label><select id="taxMedium" class="form-input" required><option value="">Seleccionar...</option><option value="Transferencia">Transferencia</option><option value="Débito automático">Débito automático</option><option value="Home Banking">Home Banking</option><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="Otro">Otro</option></select></div><div class="error-message" id="taxError"></div></form></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalAddTax')">Cancelar</button><button class="btn-primary" onclick="saveTax()">Guardar</button></div></div></div>
+    <div class="modal"><div class="modal-header"><h2 class="modal-title" id="modalAddTaxTitle">Nuevo impuesto</h2><button class="modal-close" onclick="closeModal('modalAddTax')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><form id="formAddTax" onsubmit="return saveTax(event)"><div class="form-group"><label class="form-label" for="taxName">Nombre del impuesto *</label><input type="text" id="taxName" class="form-input" required autocomplete="off" list="taxSuggestions" placeholder="Ej: ARBA, IVA, Ganancias"><datalist id="taxSuggestions"></datalist></div><div class="form-row"><div class="form-group"><label class="form-label" for="taxDueDate">Vencimiento *</label><input type="date" id="taxDueDate" class="form-input" required></div><div class="form-group"><label class="form-label" for="taxAmount">Monto *</label><input type="number" id="taxAmount" class="form-input" required step="0.01" min="0" placeholder="0.00"></div></div><div class="form-group"><label class="form-label" for="taxMedium">Medio de pago *</label><select id="taxMedium" class="form-input" required onchange="onTaxMediumChange()"><option value="">Seleccionar...</option></select><input type="text" id="taxMediumCustom" class="form-input" placeholder="Escribe el nuevo medio de pago..." style="display: none; margin-top: 8px;" autocomplete="off"></div><div class="error-message" id="taxError"></div></form></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalAddTax')">Cancelar</button><button class="btn-primary" onclick="saveTax()">Guardar</button></div></div></div>
 
   <div class="modal-overlay" id="modalAddSalary" role="dialog" aria-modal="true" aria-labelledby="modalAddSalaryTitle">
     <div class="modal" style="max-width: 640px;"><div class="modal-header"><h2 class="modal-title" id="modalAddSalaryTitle">Nueva liquidación</h2><button class="modal-close" onclick="closeModal('modalAddSalary')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><form id="formAddSalary" onsubmit="return saveSalary(event)"><div class="form-row"><div class="form-group"><label class="form-label" for="salaryPeriod">Período *</label><input type="text" id="salaryPeriod" class="form-input" required placeholder="Ej: Enero 2026"></div><div class="form-group"><label class="form-label" for="salaryDate">Fecha *</label><input type="date" id="salaryDate" class="form-input" required></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryBasico">Sueldo Básico *</label><input type="number" id="salaryBasico" class="form-input" required step="0.01" min="0" placeholder="0.00"></div><div class="form-group"><label class="form-label" for="salaryHsSemanales">Horas Semanales</label><input type="number" id="salaryHsSemanales" class="form-input" step="0.5" min="0" value="35"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryAumento">% Aumento</label><input type="text" id="salaryAumento" class="form-input" placeholder="Ej: 15%"></div><div class="form-group"><label class="form-label" for="salaryAntiguedad">% Antigüedad</label><input type="number" id="salaryAntiguedad" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryHsExtras">Horas Extras (cant.)</label><input type="number" id="salaryHsExtras" class="form-input" step="0.5" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryValHoraExtra">Valor Hora Extra</label><input type="number" id="salaryValHoraExtra" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryAportes">Aportes</label><input type="number" id="salaryAportes" class="form-input" step="0.01" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryAdelantos">Adelantos</label><input type="number" id="salaryAdelantos" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryAguinaldo">Aguinaldo (MA)</label><input type="number" id="salaryAguinaldo" class="form-input" step="0.01" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryBonoNoRem">Bono No Rem.</label><input type="number" id="salaryBonoNoRem" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryBonoRem">Bono Rem.</label><input type="number" id="salaryBonoRem" class="form-input" step="0.01" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryOtros">Otros</label><input type="number" id="salaryOtros" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-group"><label class="form-label" for="salaryOtrosDesc">Desc. Otros</label><input type="text" id="salaryOtrosDesc" class="form-input" placeholder="Descripción de otros"></div><div class="form-group"><label class="form-label" for="salaryNotas">Notas</label><textarea id="salaryNotas" class="form-input" rows="2" placeholder="Notas adicionales"></textarea></div><div class="error-message" id="salaryError"></div></form></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalAddSalary')">Cancelar</button><button class="btn-primary" onclick="saveSalary()">Guardar</button></div></div></div>
@@ -1154,6 +1223,8 @@
     // ===== ESTADO GLOBAL =====
     const state = {
       taxes: [],
+      taxFilter: 'TODOS',
+      taxMediumManuallyChanged: false,
       salaries: [],
       notes: [],
       calcHistory: [],
@@ -1228,6 +1299,7 @@
     // ===== CARGA INICIAL =====
     async function loadAll() {
       loadCalcHistory();
+      populateTaxMediumOptions();
       if (!hasAppsScript()) {
         renderTaxes();
         renderSalaries();
@@ -1244,11 +1316,132 @@
     }
 
     // ===== IMPUESTOS =====
+    const DEFAULT_TAX_MEDIUMS = [
+      'Transferencia',
+      'Mercado Pago',
+      'Brubank',
+      'Débito automático',
+      'Home Banking',
+      'Efectivo',
+      'Tarjeta',
+      'Naranja X'
+    ];
+
+    function getTaxMediumOptions() {
+      const counts = {};
+      const byLower = {};
+      (state.taxes || []).forEach(row => {
+        const raw = String(row && row[3] != null ? row[3] : '').trim();
+        if (!raw) return;
+        const lower = raw.toLowerCase();
+        if (!byLower[lower]) byLower[lower] = raw;
+        counts[lower] = (counts[lower] || 0) + 1;
+      });
+
+      const fromHistory = Object.keys(counts)
+        .sort((a, b) => {
+          if (counts[b] !== counts[a]) return counts[b] - counts[a];
+          return byLower[a].localeCompare(byLower[b], 'es');
+        })
+        .map(k => byLower[k]);
+
+      const merged = [...fromHistory];
+      DEFAULT_TAX_MEDIUMS.forEach(def => {
+        if (!byLower[def.toLowerCase()]) {
+          byLower[def.toLowerCase()] = def;
+          merged.push(def);
+        }
+      });
+      return merged;
+    }
+
+    function populateTaxMediumOptions(selectedVal) {
+      const select = document.getElementById('taxMedium');
+      if (!select) return;
+      const previous = selectedVal !== undefined ? selectedVal : select.value;
+      const options = getTaxMediumOptions();
+
+      select.innerHTML = '<option value="">Seleccionar...</option>';
+      options.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        select.appendChild(opt);
+      });
+      const customOpt = document.createElement('option');
+      customOpt.value = '__CUSTOM__';
+      customOpt.textContent = 'Otro (escribir nuevo)...';
+      select.appendChild(customOpt);
+
+      if (previous && (options.includes(previous) || previous === '__CUSTOM__')) {
+        select.value = previous;
+      } else {
+        select.value = '';
+      }
+      syncCustomTaxMediumInput();
+    }
+
+    function syncCustomTaxMediumInput() {
+      const select = document.getElementById('taxMedium');
+      const customInput = document.getElementById('taxMediumCustom');
+      if (!select || !customInput) return;
+      const isCustom = select.value === '__CUSTOM__';
+      customInput.style.display = isCustom ? 'block' : 'none';
+      customInput.required = isCustom;
+      if (!isCustom) customInput.value = '';
+    }
+
+    function onTaxMediumChange() {
+      state.taxMediumManuallyChanged = true;
+      syncCustomTaxMediumInput();
+      const select = document.getElementById('taxMedium');
+      const customInput = document.getElementById('taxMediumCustom');
+      if (select && customInput && select.value === '__CUSTOM__') {
+        customInput.focus();
+      }
+    }
+
+    function getSortedTaxes() {
+      return (state.taxes || [])
+        .map((row, idx) => ({ row, idx, ts: parseDate(row && row[1]).getTime() }))
+        .sort((a, b) => {
+          const aTime = isFinite(a.ts) ? a.ts : 0;
+          const bTime = isFinite(b.ts) ? b.ts : 0;
+          if (bTime !== aTime) return bTime - aTime;
+          return b.idx - a.idx;
+        })
+        .map(item => item.row);
+    }
+
+    function classifyTaxRow(row, today) {
+      const due = row[1];
+      const status = String(row[4] || '').trim().toUpperCase();
+      const dueDate = parseDate(due);
+      if (status === 'PAGADO') {
+        return { key: 'PAGADO', badgeClass: 'status-paid', badgeText: 'PAGADO', isPaid: true, isOverdue: false };
+      }
+      if (dueDate < today) {
+        return { key: 'VENCIDO', badgeClass: 'status-overdue', badgeText: 'VENCIDO', isPaid: false, isOverdue: true };
+      }
+      return { key: 'PENDIENTE', badgeClass: 'status-pending', badgeText: 'PENDIENTE', isPaid: false, isOverdue: false };
+    }
+
+    function setTaxFilter(filter) {
+      state.taxFilter = filter || 'TODOS';
+      renderTaxes();
+    }
+
+    function toggleTaxFilter(filter) {
+      state.taxFilter = state.taxFilter === filter ? 'TODOS' : filter;
+      renderTaxes();
+    }
+
     function loadTaxes() {
       return new Promise((resolve, reject) => {
         google.script.run
           .withSuccessHandler(data => {
             state.taxes = data || [];
+            populateTaxMediumOptions();
             renderTaxes();
             resolve();
           })
@@ -1274,67 +1467,112 @@
     function renderTaxes() {
       const tbody = document.getElementById('taxBody');
       const empty = document.getElementById('taxEmpty');
+      const emptyTitle = document.getElementById('taxEmptyTitle');
+      const emptyDesc = document.getElementById('taxEmptyDesc');
       const table = document.getElementById('taxTable');
 
-      if (!state.taxes.length) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const ordered = getSortedTaxes();
+      let upcoming = 0, unpaid = 0, paid = 0, overdue = 0, totalPending = 0;
+
+      const classified = ordered.map(row => {
+        const info = classifyTaxRow(row, today);
+        const monto = parseAmount(row[2]);
+        if (info.isPaid) {
+          paid++;
+        } else {
+          unpaid++;
+          totalPending += monto;
+          if (info.isOverdue) overdue++;
+          else upcoming++;
+        }
+        return { row, info, monto };
+      });
+
+      updateTaxStats(unpaid, paid, overdue, totalPending, ordered.length, upcoming);
+      updateTaxFilterUI();
+
+      const filtered = classified.filter(({ info }) => {
+        if (state.taxFilter === 'SIN_PAGAR') return !info.isPaid;
+        if (state.taxFilter === 'PENDIENTE') return !info.isPaid && !info.isOverdue;
+        if (state.taxFilter === 'VENCIDO') return !info.isPaid && info.isOverdue;
+        if (state.taxFilter === 'PAGADO') return info.isPaid;
+        return true;
+      });
+
+      if (!filtered.length) {
         tbody.innerHTML = '';
         table.style.display = 'none';
         empty.style.display = 'block';
-        updateTaxStats();
+        if (emptyTitle && emptyDesc) {
+          if (!ordered.length) {
+            emptyTitle.textContent = 'No hay impuestos registrados';
+            emptyDesc.textContent = 'Usa "Nuevo impuesto" para agregar el primero';
+          } else {
+            emptyTitle.textContent = 'No hay impuestos para este filtro';
+            emptyDesc.textContent = 'Selecciona "Todos" o cambia el estado seleccionado';
+          }
+        }
         return;
       }
 
       table.style.display = 'table';
       empty.style.display = 'none';
 
-      let pending = 0, paid = 0, overdue = 0, totalPending = 0;
-      const today = new Date(); today.setHours(0,0,0,0);
-
-      tbody.innerHTML = state.taxes.map(row => {
+      tbody.innerHTML = filtered.map(({ row, info, monto }) => {
         const [name, due, amount, medium, status] = row;
-        const monto = parseAmount(amount);
-        let badgeClass = 'status-pending', badgeText = 'PENDIENTE';
-        const dueDate = parseDate(due);
-        if (status === 'PAGADO') { badgeClass = 'status-paid'; badgeText = 'PAGADO'; paid++; }
-        else if (dueDate < today) { badgeClass = 'status-overdue'; badgeText = 'VENCIDO'; overdue++; pending++; totalPending += monto; }
-        else { pending++; totalPending += monto; }
-
         return `<tr>
           <td>${escapeHtml(name)}</td>
           <td>${escapeHtml(due)}</td>
           <td class="tabular-nums">${fmt(monto)}</td>
           <td>${escapeHtml(medium)}</td>
-          <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+          <td><span class="status-badge ${info.badgeClass}">${info.badgeText}</span></td>
           <td>
-            ${status !== 'PAGADO' ? `<button class="btn-icon" onclick="markPaid('${escapeJs(name)}','${escapeJs(due)}','${escapeJs(amount)}','${escapeJs(medium)}')" aria-label="Marcar como pagado"><span class="material-symbols-outlined">check_circle</span></button>` : ''}
+            ${String(status || '').trim().toUpperCase() !== 'PAGADO' ? `<button class="btn-icon" onclick="markPaid('${escapeJs(name)}','${escapeJs(due)}','${escapeJs(amount)}','${escapeJs(medium)}')" aria-label="Marcar como pagado"><span class="material-symbols-outlined">check_circle</span></button>` : ''}
             <button class="btn-icon danger" onclick="confirmDeleteTax('${escapeJs(name)}','${escapeJs(due)}','${escapeJs(amount)}','${escapeJs(medium)}')" aria-label="Eliminar"><span class="material-symbols-outlined">delete</span></button>
           </td>
         </tr>`;
       }).join('');
-
-      updateTaxStats(pending, paid, overdue, totalPending);
     }
 
-    function updateTaxStats(pending = 0, paid = 0, overdue = 0, total = 0) {
-      if (!pending && !paid && !overdue && !total) {
-        const today = new Date(); today.setHours(0,0,0,0);
-        state.taxes.forEach(row => {
-          const [, due, amount, , status] = row;
-          const monto = parseAmount(amount);
-          const dueDate = parseDate(due);
-          if (status === 'PAGADO') paid++;
-          else if (dueDate < today) { overdue++; pending++; total += monto; }
-          else { pending++; total += monto; }
-        });
-      }
-      document.getElementById('statPending').textContent = pending;
+    function updateTaxFilterUI() {
+      document.querySelectorAll('#taxFilters .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === state.taxFilter);
+      });
+      const cardPending = document.getElementById('statCardPending');
+      const cardPaid = document.getElementById('statCardPaid');
+      const cardOverdue = document.getElementById('statCardOverdue');
+      const cardTotalPending = document.getElementById('statCardTotalPending');
+      if (cardPending) cardPending.classList.toggle('active-filter', state.taxFilter === 'SIN_PAGAR');
+      if (cardTotalPending) cardTotalPending.classList.toggle('active-filter', state.taxFilter === 'SIN_PAGAR');
+      if (cardPaid) cardPaid.classList.toggle('active-filter', state.taxFilter === 'PAGADO');
+      if (cardOverdue) cardOverdue.classList.toggle('active-filter', state.taxFilter === 'VENCIDO');
+    }
+
+    function updateTaxStats(unpaid = 0, paid = 0, overdue = 0, total = 0, totalCount = 0, upcoming = 0) {
+      document.getElementById('statPending').textContent = unpaid;
       document.getElementById('statPaid').textContent = paid;
       document.getElementById('statOverdue').textContent = overdue;
       document.getElementById('statTotalPending').textContent = fmt(total);
+
+      const cTodos = document.getElementById('filterCountTodos');
+      const cUnpaid = document.getElementById('filterCountUnpaid');
+      const cPending = document.getElementById('filterCountPending');
+      const cOverdue = document.getElementById('filterCountOverdue');
+      const cPaid = document.getElementById('filterCountPaid');
+      if (cTodos) cTodos.textContent = totalCount;
+      if (cUnpaid) cUnpaid.textContent = unpaid;
+      if (cPending) cPending.textContent = upcoming;
+      if (cOverdue) cOverdue.textContent = overdue;
+      if (cPaid) cPaid.textContent = paid;
     }
 
     function openAddTaxModal() {
       document.getElementById('formAddTax').reset();
+      state.taxMediumManuallyChanged = false;
+      populateTaxMediumOptions('');
       document.getElementById('taxDueDate').valueAsDate = new Date();
       const btn = document.querySelector('#modalAddTax .btn-primary');
       if (btn) { btn.disabled = false; btn.textContent = 'Guardar'; }
@@ -1343,12 +1581,25 @@
       setTimeout(() => document.getElementById('taxName').focus(), 100);
     }
 
+    document.getElementById('taxName').addEventListener('input', e => {
+      if (state.taxMediumManuallyChanged) return;
+      const typed = String(e.target.value || '').trim().toLowerCase();
+      if (!typed) return;
+      const ordered = getSortedTaxes();
+      const match = ordered.find(r => String(r[0] || '').trim().toLowerCase() === typed && String(r[3] || '').trim());
+      if (match) {
+        populateTaxMediumOptions(String(match[3]).trim());
+      }
+    });
+
     function saveTax(e) {
       if (e) e.preventDefault();
       const name = document.getElementById('taxName').value.trim();
       const due = document.getElementById('taxDueDate').value;
       const amount = document.getElementById('taxAmount').value;
-      const medium = document.getElementById('taxMedium').value;
+      const selectMedium = document.getElementById('taxMedium').value;
+      const customMedium = document.getElementById('taxMediumCustom').value.trim();
+      const medium = selectMedium === '__CUSTOM__' ? customMedium : selectMedium;
       if (!name || !due || !amount || !medium) { showError('taxError', 'Completa todos los campos obligatorios'); return false; }
       const btn = document.querySelector('#modalAddTax .btn-primary');
       btn.disabled = true; btn.textContent = 'Guardando...';
@@ -1869,9 +2120,28 @@
     // ===== UTILIDADES FECHA/ESCAPE =====
     function parseDate(str) {
       if (!str) return new Date(0);
-      const parts = str.split('/');
-      if (parts.length === 3) return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
-      return new Date(str);
+      const raw = String(str).trim();
+      const datePart = raw.split(' ')[0];
+      if (datePart.includes('/')) {
+        const parts = datePart.split('/');
+        if (parts.length === 3) {
+          let y = parseInt(parts[2], 10);
+          if (y < 100) y += 2000;
+          const m = parseInt(parts[1], 10) - 1;
+          const d = parseInt(parts[0], 10);
+          const dt = new Date(y, m, d);
+          return isNaN(dt.getTime()) ? new Date(0) : dt;
+        }
+      }
+      if (datePart.includes('-')) {
+        const parts = datePart.split('-');
+        if (parts.length === 3 && parts[0].length === 4) {
+          const dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+          return isNaN(dt.getTime()) ? new Date(0) : dt;
+        }
+      }
+      const fallback = new Date(raw);
+      return isNaN(fallback.getTime()) ? new Date(0) : fallback;
     }
 
     function escapeHtml(text) {
