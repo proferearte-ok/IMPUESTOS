@@ -108,7 +108,7 @@
       padding: 24px 24px 136px;
     }
 
-    /* Header */
+    /* ===== TOPBAR CON 4 PESTAÑAS ===== */
     .topbar {
       width: 100%;
       max-width: 1200px;
@@ -118,6 +118,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -139,2483 +140,1655 @@
       text-overflow: ellipsis;
     }
 
-    .logo-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 9999px;
-      border: 1.5px solid var(--on-surface);
-      display: inline-flex;
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: var(--primary);
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      font-weight: 600;
+      color: var(--on-primary);
       flex-shrink: 0;
     }
 
-    .screen-title {
-      font-size: 22px;
+    .brand-text {
       font-weight: 600;
-      line-height: 28px;
-      letter-spacing: -0.01em;
-      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
     }
 
-    .label-muted {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 16px;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+    .brand-sub {
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      font-weight: 400;
+    }
+
+    .pill-nav {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-container-low);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
       color: var(--on-surface-variant);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ===== SECTIONS (TABS) ===== */
+    .section {
+      display: none;
+      animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
       margin: 0;
     }
 
-    .section-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 48px;
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--on-surface-muted);
+      margin-top: 2px;
     }
 
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #b30000;
+    }
+
+    /* ===== CARDS ===== */
     .card {
       background: var(--surface-container-lowest);
       border: 1px solid var(--outline-variant);
-      border-radius: 24px;
-      padding: 28px;
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    /* Buttons & Chips */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 20px;
-      border-radius: 9999px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 20px;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    .card:hover {
+      border-color: var(--outline);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
     }
 
-    .btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.45;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-outline {
-      background: var(--surface-container-lowest);
-      color: var(--on-surface);
-      border-color: var(--outline-variant);
-    }
-
-    .btn-outline:hover:not(:disabled) {
-      background: var(--surface-container-low);
-    }
-
-    .btn-ma {
-      background: var(--ma);
-      color: #ffffff;
-    }
-
-    .btn-ma:hover:not(:disabled) {
-      opacity: 0.9;
-    }
-
-    .btn-danger-outline {
-      background: var(--surface-container-lowest);
-      color: var(--danger);
-      border-color: var(--outline-variant);
-      min-height: 40px;
-      padding: 8px 16px;
-      font-size: 13px;
-    }
-
-    .btn-danger-outline:hover:not(:disabled) {
-      background: rgba(204, 0, 0, 0.06);
-    }
-
-    .btn-danger-solid {
-      background: var(--danger);
-      color: #ffffff;
-      min-height: 40px;
-      padding: 8px 16px;
-      font-size: 13px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      border: none;
-      background: var(--surface-container-high);
-      color: var(--on-surface-variant);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .chip:hover {
-      background: var(--surface-container-highest);
-      color: var(--on-surface);
-    }
-
-    .chip.active {
-      background: var(--on-surface);
-      color: #ffffff;
-    }
-
-    .chip.active-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .chip.active-ma {
-      background: var(--ma);
-      color: #ffffff;
-    }
-
-    .chip.active-danger {
-      background: var(--danger);
-      color: #ffffff;
-    }
-
-    .chips-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .chips-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* Hero */
-    .hero-amount {
-      font-size: 82px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      color: var(--on-surface);
-      margin: 12px 0 16px;
-    }
-
-    .hero-trigger {
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-      display: block;
-      width: 100%;
-    }
-
-    .hero-trigger:hover .hero-title {
-      color: var(--primary);
-    }
-
-    .hero-footer {
-      margin-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    /* Search Input */
-    .search-wrap {
-      position: relative;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--on-surface-variant);
-      pointer-events: none;
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 9999px;
-      background: transparent;
-      color: var(--on-surface-variant);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .search-clear:hover {
-      background: var(--surface-container);
-    }
-
-    .search-input {
-      width: 100%;
-      min-height: 46px;
-      border-radius: 9999px;
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-lowest);
-      padding: 10px 44px 10px 44px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--on-surface);
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    /* Open Rows */
-    .open-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .open-row-item {
-      border-bottom: 1px solid rgba(197, 196, 219, 0.55);
-    }
-
-    .open-row-item:last-child {
-      border-bottom: none;
-    }
-
-    .open-row-btn {
-      width: 100%;
-      min-height: 68px;
-      padding: 16px 10px;
-      background: transparent;
-      border: none;
-      border-radius: 16px;
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      margin-bottom: 16px;
     }
 
-    .open-row-btn:hover {
-      background: var(--surface-container-low);
-    }
-
-    .row-main {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .row-title {
+    .card-title {
       font-size: 16px;
-      font-weight: 400;
-      line-height: 24px;
+      font-weight: 600;
       color: var(--on-surface);
       margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
-    .row-meta {
-      margin: 4px 0 0;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-    }
-
-    .row-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    .row-amount {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .status-pending {
-      background: var(--primary-container);
-      color: var(--primary);
-    }
-
-    .status-overdue {
-      background: rgba(204, 0, 0, 0.1);
-      color: var(--danger);
-    }
-
-    .status-paid {
-      background: var(--surface-container-high);
-      color: var(--on-surface-variant);
-    }
-
-    /* Stats & Forms Grid */
+    /* ===== STATS GRID ===== */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .stat-value {
-      margin: 8px 0 0;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--on-surface);
+    .stat-card {
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 20px;
     }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
+    .stat-label {
+      font-size: 12px;
       text-transform: uppercase;
-      color: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      color: var(--on-surface-muted);
+      font-weight: 500;
       margin-bottom: 6px;
     }
 
-    .field-input, .field-textarea {
-      width: 100%;
-      min-height: 46px;
-      border-radius: 16px;
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-low);
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 15px;
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
       color: var(--on-surface);
+      letter-spacing: -0.02em;
     }
 
-    .field-textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
+    .stat-value.positive { color: var(--success); }
+    .stat-value.negative { color: var(--danger); }
+    .stat-value.warning { color: var(--warning); }
 
-    .field-input:focus, .field-textarea:focus {
-      outline: none;
-      background: var(--surface-container-lowest);
-      border-color: var(--primary);
-    }
-
-    /* Table */
-    .table-wrap {
+    /* ===== TABLES ===== */
+    .table-wrapper {
       overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-lowest);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
+      font-size: 13px;
     }
 
-    th {
-      padding: 12px 10px;
-      font-size: 12px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--on-surface-variant);
-      border-bottom: 1px solid var(--outline-variant);
-    }
-
-    td {
-      padding: 14px 10px;
-      font-size: 14px;
-      border-bottom: 1px solid rgba(197, 196, 219, 0.45);
-    }
-
-    tbody tr.clickable-row {
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    tbody tr.clickable-row:hover {
+    thead {
       background: var(--surface-container-low);
     }
 
-    .text-right {
-      text-align: right;
-    }
-
-    /* Floating Pill CTA */
-    .floating-cta-wrap {
-      position: fixed;
-      bottom: 24px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 30;
-      padding: 0 24px;
-    }
-
-    .floating-pill-btn {
-      pointer-events: auto;
-      min-height: 52px;
-      padding: 14px 28px;
-      border-radius: 9999px;
-      border: none;
-      background: var(--primary);
-      color: var(--on-primary);
-      font-family: inherit;
-      font-size: 15px;
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-muted);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: var(--surface-container-low);
+    }
+
+    .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pending {
+      background: rgba(204, 119, 0, 0.12);
+      color: var(--warning);
+    }
+
+    .status-paid {
+      background: rgba(0, 128, 0, 0.12);
+      color: var(--success);
+    }
+
+    .status-overdue {
+      background: rgba(204, 0, 0, 0.12);
+      color: var(--danger);
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-muted);
       cursor: pointer;
-      box-shadow: var(--shadow-pill);
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    .floating-pill-btn:hover {
-      background: var(--primary-hover);
+    .btn-icon:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
     }
 
-    .floating-pill-btn:active {
-      transform: scale(0.98);
+    .btn-icon.danger:hover {
+      background: rgba(204, 0, 0, 0.1);
+      color: var(--danger);
     }
 
-    /* Mobile Bottom Nav Shell */
-    .mobile-nav {
-      display: none;
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--on-surface-muted);
     }
 
-    /* Modals / Bottom Sheets */
-    .modal-backdrop {
+    .empty-state .material-symbols-outlined {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 8px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(28, 27, 27, 0.36);
+      background: rgba(28, 27, 27, 0.4);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      z-index: 50;
+      z-index: 1000;
+      animation: fadeIn 120ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    .modal-backdrop.open {
+    .modal-overlay.active {
       display: flex;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
+    .modal {
       background: var(--surface-container-lowest);
       border: 1px solid var(--outline-variant);
-      border-radius: 24px;
-      padding: 28px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(197, 196, 219, 0.55);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--outline-variant);
     }
 
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      border: none;
-      background: transparent;
-      color: var(--on-surface-variant);
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .modal-close {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-container);
-    }
-
-    /* Numerical Hero Input */
-    .num-hero-wrap {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 4px;
-      padding: 12px 0;
-    }
-
-    .num-hero-prefix {
-      font-size: 44px;
-      color: var(--on-surface-variant);
-    }
-
-    .num-hero-input {
-      width: 260px;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
       border: none;
       background: transparent;
-      text-align: center;
-      font-family: inherit;
-      font-size: 82px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.04em;
+      color: var(--on-surface-muted);
+      cursor: pointer;
+      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .modal-close:hover {
+      background: var(--surface-container-low);
       color: var(--on-surface);
-      caret-color: var(--primary);
     }
 
-    .num-hero-input:focus {
-      outline: none;
+    .modal-body {
+      padding: 24px;
     }
 
-    /* Autocomplete */
-    .autocomplete-wrap {
-      position: relative;
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--outline-variant);
     }
 
-    .autocomplete-list {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(100% + 6px);
-      max-height: 220px;
-      overflow-y: auto;
-      background: var(--surface-container-lowest);
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
       border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 6px;
-      z-index: 20;
-      list-style: none;
-      margin: 0;
+      border-radius: 10px;
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .form-input::placeholder {
+      color: var(--on-surface-muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      margin-top: 6px;
+    }
+
+    .error-message {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 6px;
       display: none;
     }
 
-    .autocomplete-list.open {
+    .error-message.visible {
       display: block;
     }
 
-    .autocomplete-item {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      text-align: left;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--on-surface);
-      cursor: pointer;
-    }
-
-    .autocomplete-item:hover,
-    .autocomplete-item.highlighted {
-      background: var(--surface-container-low);
-    }
-
-    /* Summary & Checkbox */
-    .summary-box {
-      background: var(--surface-container-low);
+    /* ===== CALCULADORA ===== */
+    .calculator {
+      background: var(--surface-container-lowest);
       border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 360px;
     }
 
-    .confirm-check {
+    .calc-display {
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: right;
+      min-height: 60px;
       display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 44px;
-      cursor: pointer;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .calc-expression {
       font-size: 14px;
+      color: var(--on-surface-muted);
+      min-height: 20px;
+      margin-bottom: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .calc-result {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .calc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-lowest);
+      color: var(--on-surface);
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .calc-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+
+    .calc-btn.operator {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .calc-btn.operator:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .calc-btn.equals {
+      grid-column: span 2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .calc-btn.equals:hover {
+      background: var(--primary-hover);
+    }
+
+    .calc-btn.clear {
+      color: var(--danger);
+      border-color: rgba(204, 0, 0, 0.3);
+    }
+
+    .calc-btn.clear:hover {
+      background: rgba(204, 0, 0, 0.1);
+      border-color: var(--danger);
+    }
+
+    /* ===== NOTES ===== */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-card {
+      background: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 16px;
+      transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .note-card:hover {
+      border-color: var(--outline);
+    }
+
+    .note-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .note-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      flex: 1;
+    }
+
+    .note-meta {
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .note-content {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .note-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 500;
     }
 
-    .confirm-check input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-    }
-
-    /* Chart Container */
-    .chart-box {
-      position: relative;
-      height: 290px;
-      width: 100%;
-    }
-
-    /* Toast */
-    .toast-stack {
+    /* ===== TOAST ===== */
+    .toast-container {
       position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: calc(100% - 32px);
-      max-width: 440px;
-      pointer-events: none;
     }
 
-    .toast-item {
-      pointer-events: auto;
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
       background: var(--surface-container-lowest);
       border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .toast-success { border-color: rgba(0, 128, 0, 0.35); color: var(--success); }
-    .toast-warning { border-color: rgba(204, 119, 0, 0.35); color: var(--warning); }
-    .toast-danger  { border-color: rgba(204, 0, 0, 0.35); color: var(--danger); }
-    .toast-info    { border-color: rgba(0, 0, 255, 0.35); color: var(--primary); }
-
-    /* Skeleton */
-    @keyframes boroShimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-
-    .skeleton {
-      background: linear-gradient(90deg, var(--surface-container-high) 0%, var(--surface-container) 50%, var(--surface-container-high) 100%);
-      background-size: 200% 100%;
-      animation: boroShimmer 1.4s ease-in-out infinite;
       border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      animation: slideInRight 200ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .skeleton { animation: none; }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    .hidden {
-      display: none !important;
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--danger); }
+    .toast.warning { border-left: 4px solid var(--warning); }
+    .toast.info { border-left: 4px solid var(--primary); }
+
+    .toast-message {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface);
     }
 
-    /* Responsive Breakpoints */
-    @media (min-width: 640px) and (max-width: 1024px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .floating-cta-wrap {
-        justify-content: flex-end;
-      }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .container { padding: 16px 16px 100px; }
+      .topbar { padding: 16px 16px 8px; }
+      .section-title { font-size: 22px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .pill-nav { width: 100%; }
+      .pill-btn { flex: 1; justify-content: center; padding: 10px 8px; font-size: 13px; }
+      .pill-btn .material-symbols-outlined { display: none; }
+      .calc-btn { font-size: 16px; }
     }
 
-    @media (max-width: 639px) {
-      .container {
-        padding-bottom: 144px;
-      }
-      .hero-amount {
-        font-size: 64px;
-      }
-      .num-hero-input {
-        font-size: 64px;
-        width: 210px;
-      }
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .floating-cta-wrap {
-        display: none;
-      }
-      .mobile-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 40;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border-top: 1px solid rgba(0, 0, 0, 0.06);
-      }
-      .mobile-nav-btn {
-        min-height: 48px;
-        border: none;
-        background: transparent;
-        border-radius: 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--on-surface-variant);
-        cursor: pointer;
-      }
-      .mobile-nav-btn.primary {
-        color: var(--primary);
-        font-weight: 600;
-      }
-      .mobile-nav-btn.active {
-        color: var(--primary);
-      }
-      .modal-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-      .modal-card {
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
-        max-height: 92vh;
-        padding: 20px 20px 32px;
-      }
-      .btn, .chip {
-        min-height: 48px;
-      }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .modal { margin: 12px; max-height: calc(100vh - 24px); }
+      .card { padding: 16px; }
+      th, td { padding: 10px 12px; }
+    }
+
+    /* ===== LOADING ===== */
+    .loading {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--outline-variant);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
   </style>
 </head>
 <body>
-  <div id="offline-banner" class="offline-banner hidden" role="status">
-    Sin conexión a internet. Mostrando datos almacenados en memoria.
+  <div class="offline-banner" id="offlineBanner" style="display: none;">
+    <span class="material-symbols-outlined" style="font-size: 16px; margin-right: 8px;">wifi_off</span>
+    Sin conexión — los cambios se sincronizarán al reconectar
   </div>
 
-  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-
   <header class="topbar">
-    <button type="button" class="brand" id="btn-home">
-      <span class="logo-circle" aria-hidden="true">B</span>
-      <h1 class="screen-title">Dashboard de Impuestos</h1>
+    <button class="brand" onclick="switchTab('impuestos')" aria-label="Ir a Impuestos">
+      <span class="brand-icon"><span class="material-symbols-outlined">account_balance</span></span>
+      <span>
+        <span class="brand-text">Dashboard de Impuestos</span>
+        <br><span class="brand-sub">Impuestos · Sueldos · Notas · Calculadora</span>
+      </span>
     </button>
-    <button type="button" class="btn btn-outline" id="btn-refresh" aria-label="Actualizar datos">
-      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
-      <span>Actualizar</span>
-    </button>
+    <nav class="pill-nav" role="tablist" aria-label="Módulos principales">
+      <button class="pill-btn active" role="tab" id="tab-impuestos" aria-selected="true" onclick="switchTab('impuestos')">
+        <span class="material-symbols-outlined">receipt_long</span> Impuestos
+      </button>
+      <button class="pill-btn" role="tab" id="tab-sueldos" aria-selected="false" onclick="switchTab('sueldos')">
+        <span class="material-symbols-outlined">payments</span> Sueldos
+      </button>
+      <button class="pill-btn" role="tab" id="tab-notas" aria-selected="false" onclick="switchTab('notas')">
+        <span class="material-symbols-outlined">sticky_note_2</span> Notas
+      </button>
+      <button class="pill-btn" role="tab" id="tab-calc" aria-selected="false" onclick="switchTab('calculadora')">
+        <span class="material-symbols-outlined">calculate</span> Calculadora
+      </button>
+    </nav>
   </header>
 
-  <main class="container section-stack">
-    <!-- Hero Section + Module Toggles -->
-    <section aria-label="Próximo vencimiento">
-      <div id="hero-container">
-        <div class="skeleton" style="width:180px;height:16px;margin-bottom:14px;"></div>
-        <div class="skeleton" style="width:280px;height:76px;margin-bottom:16px;"></div>
-        <div class="skeleton" style="width:240px;height:20px;"></div>
-      </div>
-
-      <div class="chips-row" style="margin-top:24px;">
-        <button type="button" class="chip" id="toggle-ma">Resumen MA</button>
-        <button type="button" class="chip" id="toggle-sueldos">Mostrar Sueldos</button>
-        <button type="button" class="chip" id="toggle-notas">Mostrar Notas</button>
-      </div>
-    </section>
-
-    <!-- Resumen MA -->
-    <section id="ma-section" class="card hidden" aria-label="Resumen MA">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(197,196,219,0.5);">
+  <main class="container">
+    <!-- ===== IMPUESTOS ===== -->
+    <section class="section active" id="section-impuestos" role="tabpanel" aria-labelledby="tab-impuestos">
+      <div class="section-header">
         <div>
-          <p class="label-muted" style="color:var(--ma);">Resumen MA</p>
-          <h2 class="screen-title" style="margin-top:4px;">Pendientes y vencidos MA</h2>
+          <h1 class="section-title">Impuestos</h1>
+          <p class="section-subtitle">Gestiona vencimientos, montos y estados de pago</p>
         </div>
-        <div style="text-align:right;">
-          <div id="ma-total" class="tabular-nums" style="font-size:24px;font-weight:600;color:var(--ma);">$0</div>
-          <p id="ma-count" class="label-muted">0 pendientes</p>
-        </div>
-      </div>
-      <ul id="ma-list" class="open-list" style="margin-top:8px;"></ul>
-    </section>
-
-    <!-- Impuestos Open Rows + Filtros -->
-    <section aria-label="Movimientos de impuestos">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;">
-        <h2 class="screen-title">Movimientos</h2>
-        <span id="taxes-count" class="label-muted tabular-nums">Cargando...</span>
-      </div>
-
-      <div class="search-wrap" style="margin-bottom:16px;">
-        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
-        <input id="tax-search" type="search" class="search-input" placeholder="Buscar por nombre, fecha o medio..." aria-label="Buscar impuestos">
-        <button type="button" id="btn-clear-tax-search" class="search-clear hidden" aria-label="Limpiar búsqueda">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        <button class="btn-primary" onclick="openAddTaxModal()">
+          <span class="material-symbols-outlined">add</span> Nuevo impuesto
         </button>
       </div>
 
-      <div id="tax-filter-chips" class="chips-row" role="tablist" aria-label="Filtrar impuestos" style="margin-bottom:16px;"></div>
-
-      <ul id="tax-list" class="open-list">
-        <li class="open-row-item" style="padding:16px 0;"><div class="skeleton" style="width:100%;height:48px;"></div></li>
-        <li class="open-row-item" style="padding:16px 0;"><div class="skeleton" style="width:100%;height:48px;"></div></li>
-        <li class="open-row-item" style="padding:16px 0;"><div class="skeleton" style="width:100%;height:48px;"></div></li>
-        <li class="open-row-item" style="padding:16px 0;"><div class="skeleton" style="width:100%;height:48px;"></div></li>
-      </ul>
-      <div id="tax-more-wrap" class="hidden" style="text-align:center;margin-top:16px;">
-        <button type="button" class="btn btn-outline" id="btn-show-all-taxes">Ver historial completo</button>
-      </div>
-    </section>
-
-    <!-- Gráfico Evolución Impuestos -->
-    <section class="card" aria-label="Gráfico de evolución de impuestos">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
-        <div>
-          <h2 class="screen-title">Evolución de pagos</h2>
-          <p style="margin:4px 0 0;font-size:14px;color:var(--on-surface-variant);">Importes pagados por mes</p>
-        </div>
-        <div class="chips-row" id="tax-chart-range">
-          <button type="button" class="chip" data-range="3M">3 Meses</button>
-          <button type="button" class="chip active" data-range="6M">6 Meses</button>
-          <button type="button" class="chip" data-range="1A">1 Año</button>
-          <button type="button" class="chip" data-range="TODO">Todo</button>
-        </div>
-      </div>
-
-      <div class="chips-row" id="tax-chart-mode" style="margin-bottom:12px;">
-        <button type="button" class="chip active-primary" data-mode="TOP5">Top 5</button>
-        <button type="button" class="chip" data-mode="TODOS">Todos</button>
-        <button type="button" class="chip" data-mode="PERSONALIZAR">Personalizar</button>
-      </div>
-
-      <div id="tax-chart-custom" class="chips-row hidden" style="margin-bottom:16px;flex-wrap:wrap;"></div>
-
-      <div id="tax-chart-empty" class="hidden" style="padding:48px 16px;text-align:center;font-size:14px;color:var(--on-surface-variant);background:var(--surface-container-low);border-radius:16px;">
-        No hay pagos registrados en el período seleccionado.
-      </div>
-      <div id="tax-chart-box" class="chart-box">
-        <canvas id="taxEvolutionChart" aria-label="Gráfico evolución de impuestos"></canvas>
-      </div>
-    </section>
-
-    <!-- Módulo Sueldos -->
-    <section id="sueldos-section" class="section-stack hidden" aria-label="Módulo Sueldos" style="padding-top:16px;border-top:1px solid rgba(197,196,219,0.5);">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div>
-          <p class="label-muted" style="color:var(--sueldo);">Sueldos</p>
-          <h2 class="screen-title" style="margin-top:4px;">Histórico salarial</h2>
-        </div>
-        <button type="button" class="btn btn-ma" id="btn-toggle-salary-form">
-          <span class="material-symbols-outlined" aria-hidden="true">add</span>
-          <span>Nuevo registro</span>
-        </button>
-      </div>
-
-      <div class="stats-grid" id="salary-stats-grid">
-        <div class="card"><div class="skeleton" style="width:100%;height:54px;"></div></div>
-        <div class="card"><div class="skeleton" style="width:100%;height:54px;"></div></div>
-        <div class="card"><div class="skeleton" style="width:100%;height:54px;"></div></div>
-        <div class="card"><div class="skeleton" style="width:100%;height:54px;"></div></div>
-      </div>
-
-      <form id="salary-form" class="card hidden" style="display:flex;flex-direction:column;gap:20px;">
-        <h3 class="screen-title">Nuevo registro mensual</h3>
-        <div class="form-grid-2">
-          <div><label class="field-label" for="s-periodo">Período *</label><input id="s-periodo" class="field-input" required placeholder="Ej: noviembre 2026"></div>
-          <div><label class="field-label" for="s-fecha">Fecha *</label><input id="s-fecha" type="date" class="field-input" required></div>
-          <div><label class="field-label" for="s-basico">Básico *</label><input id="s-basico" type="number" step="0.01" class="field-input" required></div>
-          <div><label class="field-label" for="s-horas">Horas semanales</label><input id="s-horas" type="number" class="field-input" value="35"></div>
-          <div><label class="field-label" for="s-antig">% Antigüedad</label><input id="s-antig" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-he-cant">HE Cantidad</label><input id="s-he-cant" type="number" step="0.5" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-he-val">Valor HE</label><input id="s-he-val" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-aportes">Aportes</label><input id="s-aportes" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-adelantos">Adelantos</label><input id="s-adelantos" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-aguinaldo">Aguinaldo</label><input id="s-aguinaldo" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-bono-norem">Bono No Rem.</label><input id="s-bono-norem" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-bono-rem">Bono Rem.</label><input id="s-bono-rem" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-otros">Otros</label><input id="s-otros" type="number" step="0.01" class="field-input" value="0"></div>
-          <div><label class="field-label" for="s-otros-desc">Desc. Otros</label><input id="s-otros-desc" class="field-input"></div>
-          <div style="grid-column:1 / -1;"><label class="field-label" for="s-notas">Notas</label><input id="s-notas" class="field-input"></div>
-        </div>
-        <label class="confirm-check">
-          <input type="checkbox" id="s-confirm">
-          <span>Confirmo los datos del recibo</span>
-        </label>
-        <div style="display:flex;justify-content:flex-end;gap:12px;">
-          <button type="button" class="btn btn-outline" id="btn-cancel-salary">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btn-save-salary" disabled>Guardar sueldo</button>
-        </div>
-      </form>
-
-      <div class="card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
-          <div>
-            <h3 class="screen-title">Básico vs Neto</h3>
-            <p style="margin:4px 0 0;font-size:14px;color:var(--on-surface-variant);">Evolución histórica</p>
-          </div>
-          <div class="chips-row" id="salary-chart-range">
-            <button type="button" class="chip active" data-srange="2A">2 Años</button>
-            <button type="button" class="chip" data-srange="5A">5 Años</button>
-            <button type="button" class="chip" data-srange="TODO">Todo</button>
-          </div>
-        </div>
-        <div class="chart-box">
-          <canvas id="salaryEvolutionChart" aria-label="Gráfico evolución salarial"></canvas>
-        </div>
+      <div class="stats-grid" id="taxStats">
+        <div class="stat-card"><div class="stat-label">Pendientes</div><div class="stat-value warning" id="statPending">0</div></div>
+        <div class="stat-card"><div class="stat-label">Pagados</div><div class="stat-value positive" id="statPaid">0</div></div>
+        <div class="stat-card"><div class="stat-label">Vencidos sin pagar</div><div class="stat-value negative" id="statOverdue">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total pendiente</div><div class="stat-value tabular-nums" id="statTotalPending">$0</div></div>
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;">
-          <h3 class="screen-title">Últimos recibos</h3>
-          <span class="label-muted">Click para detalle</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Período</th>
-                <th class="text-right">Básico</th>
-                <th class="text-right">Neto</th>
-                <th class="text-right">Aguinaldo</th>
-                <th class="text-right">HE</th>
-              </tr>
-            </thead>
-            <tbody id="salary-tbody">
-              <tr><td colspan="5"><div class="skeleton" style="width:100%;height:36px;"></div></td></tr>
-            </tbody>
+        <div class="card-header"><h2 class="card-title">Listado de impuestos</h2></div>
+        <div class="table-wrapper">
+          <table id="taxTable" role="grid">
+            <thead><tr><th scope="col">Impuesto</th><th scope="col">Vencimiento</th><th scope="col">Monto</th><th scope="col">Medio</th><th scope="col">Estado</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+            <tbody id="taxBody"></tbody>
           </table>
         </div>
-        <div id="salary-more-wrap" class="hidden" style="text-align:center;margin-top:16px;">
-          <button type="button" class="btn btn-outline" id="btn-show-all-salaries">Ver todos los registros</button>
-        </div>
+        <div class="empty-state" id="taxEmpty" style="display: none;"><span class="material-symbols-outlined">receipt_long</span><h3>No hay impuestos registrados</h3><p>Usa "Nuevo impuesto" para agregar el primero</p></div>
       </div>
     </section>
 
-    <!-- Módulo Notas -->
-    <section id="notas-section" class="section-stack hidden" aria-label="Módulo Notas" style="padding-top:16px;border-top:1px solid rgba(197,196,219,0.5);">
-      <div>
-        <p class="label-muted">Notas personales</p>
-        <h2 class="screen-title" style="margin-top:4px;">Recordatorios</h2>
+    <!-- ===== SUELDOS ===== -->
+    <section class="section" id="section-sueldos" role="tabpanel" aria-labelledby="tab-sueldos">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Sueldos</h1>
+          <p class="section-subtitle">Historial, estadísticas y carga de liquidaciones</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="openAddSalaryModal()">
+            <span class="material-symbols-outlined">add</span> Nueva liquidación
+          </button>
+          <button class="btn-secondary" onclick="migrarSueldos()">
+            <span class="material-symbols-outlined">history</span> Migrar histórico
+          </button>
+        </div>
       </div>
 
-      <form id="note-form" class="card" style="display:flex;flex-direction:column;gap:16px;">
-        <h3 class="screen-title">Nueva nota</h3>
-        <div>
-          <label class="field-label" for="note-title">Título *</label>
-          <input id="note-title" class="field-input" required placeholder="Ej: Vencimiento patente">
-        </div>
-        <div>
-          <label class="field-label" for="note-content">Contenido *</label>
-          <textarea id="note-content" class="field-textarea" required placeholder="Detalle o recordatorio..."></textarea>
-        </div>
-        <div style="display:flex;justify-content:flex-end;">
-          <button type="submit" class="btn btn-primary" id="btn-save-note">Guardar nota</button>
-        </div>
-      </form>
-
-      <div class="search-wrap">
-        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
-        <input id="note-search" type="search" class="search-input" placeholder="Buscar en notas..." aria-label="Buscar notas">
+      <div class="stats-grid" id="salaryStats">
+        <div class="stat-card"><div class="stat-label">Promedio neto</div><div class="stat-value tabular-nums" id="statAvgNeto">$0</div></div>
+        <div class="stat-card"><div class="stat-label">Total año actual</div><div class="stat-value positive tabular-nums" id="statYearTotal">$0</div></div>
+        <div class="stat-card"><div class="stat-label">Máximo histórico</div><div class="stat-value tabular-nums" id="statMaxNeto">$0</div></div>
+        <div class="stat-card"><div class="stat-label">% Antigüedad actual</div><div class="stat-value" id="statAntiguedad">0%</div></div>
       </div>
 
-      <ul id="notes-list" class="open-list"></ul>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Historial de liquidaciones</h2></div>
+        <div class="table-wrapper">
+          <table id="salaryTable" role="grid">
+            <thead><tr><th scope="col">Período</th><th scope="col">Fecha</th><th scope="col">Básico</th><th scope="col">Hs. Sem.</th><th scope="col">% Aum.</th><th scope="col">% Ant.</th><th scope="col">Ant. $</th><th scope="col">Hs. Ext.</th><th scope="col">Val. HE</th><th scope="col">Tot. HE</th><th scope="col">Aportes</th><th scope="col">Adelantos</th><th scope="col">MA</th><th scope="col">B. No Rem.</th><th scope="col">B. Rem.</th><th scope="col">Otros</th><th scope="col">Desc. Otros</th><th scope="col">Bruto</th><th scope="col">Neto</th><th scope="col">Notas</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+            <tbody id="salaryBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="salaryEmpty" style="display: none;"><span class="material-symbols-outlined">payments</span><h3>No hay liquidaciones registradas</h3><p>Usa "Nueva liquidación" o "Migrar histórico" para comenzar</p></div>
+      </div>
+    </section>
+
+    <!-- ===== NOTAS ===== -->
+    <section class="section" id="section-notas" role="tabpanel" aria-labelledby="tab-notas">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Notas</h1>
+          <p class="section-subtitle">Anotaciones rápidas con etiquetas y búsqueda</p>
+        </div>
+        <button class="btn-primary" onclick="openAddNoteModal()">
+          <span class="material-symbols-outlined">add</span> Nueva nota
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <div style="flex: 1; min-width: 200px; position: relative;">
+            <span class="material-symbols-outlined" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--on-surface-muted); font-size: 18px;">search</span>
+            <input type="text" id="notesSearch" class="form-input" placeholder="Buscar en notas..." style="padding-left: 44px;">
+          </div>
+          <select id="notesTagFilter" class="form-input" style="width: auto; min-width: 160px;">
+            <option value="">Todas las etiquetas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="notes-list" id="notesList"></div>
+      <div class="empty-state" id="notesEmpty" style="display: none;"><span class="material-symbols-outlined">sticky_note_2</span><h3>No hay notas aún</h3><p>Crea tu primera nota con "Nueva nota"</p></div>
+    </section>
+
+    <!-- ===== CALCULADORA ===== -->
+    <section class="section" id="section-calculadora" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Calculadora</h1>
+          <p class="section-subtitle">Operaciones básicas, porcentajes y memoria</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start;">
+        <div class="card">
+          <h2 class="card-title">Historial de cálculos</h2>
+          <div id="calcHistory" style="max-height: 400px; overflow-y: auto;">
+            <div class="empty-state" style="padding: 40px 20px;">
+              <span class="material-symbols-outlined">history</span>
+              <h3>Sin historial</h3>
+              <p>Los cálculos aparecerán aquí</p>
+            </div>
+          </div>
+        </div>
+        <div class="calculator" role="application" aria-label="Calculadora">
+          <div class="calc-display">
+            <div class="calc-expression" id="calcExpression" aria-live="polite"></div>
+            <div class="calc-result" id="calcResult" aria-live="assertive">0</div>
+          </div>
+          <div class="calc-grid">
+            <button class="calc-btn clear" onclick="calcClear()" aria-label="Limpiar todo"><span class="material-symbols-outlined">backspace</span></button>
+            <button class="calc-btn clear" onclick="calcBackspace()" aria-label="Borrar último dígito"><span class="material-symbols-outlined">delete</span></button>
+            <button class="calc-btn operator" onclick="calcAppend('%')" aria-label="Porcentaje">%</button>
+            <button class="calc-btn operator" onclick="calcAppend('/')" aria-label="Dividir">÷</button>
+
+            <button class="calc-btn" onclick="calcAppend('7')" aria-label="7">7</button>
+            <button class="calc-btn" onclick="calcAppend('8')" aria-label="8">8</button>
+            <button class="calc-btn" onclick="calcAppend('9')" aria-label="9">9</button>
+            <button class="calc-btn operator" onclick="calcAppend('*')" aria-label="Multiplicar">×</button>
+
+            <button class="calc-btn" onclick="calcAppend('4')" aria-label="4">4</button>
+            <button class="calc-btn" onclick="calcAppend('5')" aria-label="5">5</button>
+            <button class="calc-btn" onclick="calcAppend('6')" aria-label="6">6</button>
+            <button class="calc-btn operator" onclick="calcAppend('-')" aria-label="Restar">−</button>
+
+            <button class="calc-btn" onclick="calcAppend('1')" aria-label="1">1</button>
+            <button class="calc-btn" onclick="calcAppend('2')" aria-label="2">2</button>
+            <button class="calc-btn" onclick="calcAppend('3')" aria-label="3">3</button>
+            <button class="calc-btn operator" onclick="calcAppend('+')" aria-label="Sumar">+</button>
+
+            <button class="calc-btn" onclick="calcAppend('0')" aria-label="0" style="grid-column: span 2;">0</button>
+            <button class="calc-btn" onclick="calcAppend('.')" aria-label="Punto decimal">.</button>
+            <button class="calc-btn equals" onclick="calcEquals()" aria-label="Calcular resultado">=</button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- Desktop / Tablet Floating Pill Primary Action -->
-  <div class="floating-cta-wrap">
-    <button type="button" class="floating-pill-btn" id="btn-open-add-tax">
-      <span class="material-symbols-outlined" aria-hidden="true">add</span>
-      <span>Agregar impuesto</span>
-    </button>
-  </div>
+  <!-- ===== MODALES ===== -->
+  <div class="modal-overlay" id="modalAddTax" role="dialog" aria-modal="true" aria-labelledby="modalAddTaxTitle">
+    <div class="modal"><div class="modal-header"><h2 class="modal-title" id="modalAddTaxTitle">Nuevo impuesto</h2><button class="modal-close" onclick="closeModal('modalAddTax')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><form id="formAddTax" onsubmit="return saveTax(event)"><div class="form-group"><label class="form-label" for="taxName">Nombre del impuesto *</label><input type="text" id="taxName" class="form-input" required autocomplete="off" list="taxSuggestions" placeholder="Ej: ARBA, IVA, Ganancias"><datalist id="taxSuggestions"></datalist></div><div class="form-row"><div class="form-group"><label class="form-label" for="taxDueDate">Vencimiento *</label><input type="date" id="taxDueDate" class="form-input" required></div><div class="form-group"><label class="form-label" for="taxAmount">Monto *</label><input type="number" id="taxAmount" class="form-input" required step="0.01" min="0" placeholder="0.00"></div></div><div class="form-group"><label class="form-label" for="taxMedium">Medio de pago *</label><select id="taxMedium" class="form-input" required><option value="">Seleccionar...</option><option value="Transferencia">Transferencia</option><option value="Débito automático">Débito automático</option><option value="Home Banking">Home Banking</option><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="Otro">Otro</option></select></div><div class="error-message" id="taxError"></div></form></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalAddTax')">Cancelar</button><button class="btn-primary" onclick="saveTax()">Guardar</button></div></div></div>
 
-  <!-- Mobile Bottom Nav Shell -->
-  <nav class="mobile-nav" aria-label="Navegación móvil">
-    <button type="button" class="mobile-nav-btn active" id="mnav-inicio" aria-label="Inicio">
-      <span class="material-symbols-outlined" aria-hidden="true">home</span>
-      <span>Inicio</span>
-    </button>
-    <button type="button" class="mobile-nav-btn primary" id="mnav-agregar" aria-label="Agregar impuesto">
-      <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
-      <span>Agregar</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" id="mnav-sueldos" aria-label="Sueldos">
-      <span class="material-symbols-outlined" aria-hidden="true">payments</span>
-      <span>Sueldos</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" id="mnav-notas" aria-label="Notas">
-      <span class="material-symbols-outlined" aria-hidden="true">description</span>
-      <span>Notas</span>
-    </button>
-  </nav>
+  <div class="modal-overlay" id="modalAddSalary" role="dialog" aria-modal="true" aria-labelledby="modalAddSalaryTitle">
+    <div class="modal" style="max-width: 640px;"><div class="modal-header"><h2 class="modal-title" id="modalAddSalaryTitle">Nueva liquidación</h2><button class="modal-close" onclick="closeModal('modalAddSalary')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><form id="formAddSalary" onsubmit="return saveSalary(event)"><div class="form-row"><div class="form-group"><label class="form-label" for="salaryPeriod">Período *</label><input type="text" id="salaryPeriod" class="form-input" required placeholder="Ej: Enero 2026"></div><div class="form-group"><label class="form-label" for="salaryDate">Fecha *</label><input type="date" id="salaryDate" class="form-input" required></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryBasico">Sueldo Básico *</label><input type="number" id="salaryBasico" class="form-input" required step="0.01" min="0" placeholder="0.00"></div><div class="form-group"><label class="form-label" for="salaryHsSemanales">Horas Semanales</label><input type="number" id="salaryHsSemanales" class="form-input" step="0.5" min="0" value="35"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryAumento">% Aumento</label><input type="text" id="salaryAumento" class="form-input" placeholder="Ej: 15%"></div><div class="form-group"><label class="form-label" for="salaryAntiguedad">% Antigüedad</label><input type="number" id="salaryAntiguedad" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryHsExtras">Horas Extras (cant.)</label><input type="number" id="salaryHsExtras" class="form-input" step="0.5" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryValHoraExtra">Valor Hora Extra</label><input type="number" id="salaryValHoraExtra" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryAportes">Aportes</label><input type="number" id="salaryAportes" class="form-input" step="0.01" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryAdelantos">Adelantos</label><input type="number" id="salaryAdelantos" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryAguinaldo">Aguinaldo (MA)</label><input type="number" id="salaryAguinaldo" class="form-input" step="0.01" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryBonoNoRem">Bono No Rem.</label><input type="number" id="salaryBonoNoRem" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="salaryBonoRem">Bono Rem.</label><input type="number" id="salaryBonoRem" class="form-input" step="0.01" min="0" value="0"></div><div class="form-group"><label class="form-label" for="salaryOtros">Otros</label><input type="number" id="salaryOtros" class="form-input" step="0.01" min="0" value="0"></div></div><div class="form-group"><label class="form-label" for="salaryOtrosDesc">Desc. Otros</label><input type="text" id="salaryOtrosDesc" class="form-input" placeholder="Descripción de otros"></div><div class="form-group"><label class="form-label" for="salaryNotas">Notas</label><textarea id="salaryNotas" class="form-input" rows="2" placeholder="Notas adicionales"></textarea></div><div class="error-message" id="salaryError"></div></form></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalAddSalary')">Cancelar</button><button class="btn-primary" onclick="saveSalary()">Guardar</button></div></div></div>
 
-  <!-- Modal Agregar Impuesto -->
-  <div id="modal-add-tax" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-tax-heading">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="add-tax-heading" class="screen-title">Agregar impuesto</h2>
-        <button type="button" class="icon-btn" id="btn-close-add" aria-label="Cerrar">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <form id="add-tax-form" style="margin-top:20px;display:flex;flex-direction:column;gap:20px;">
-        <div style="text-align:center;">
-          <label class="field-label" for="add-monto">Monto total (ARS)</label>
-          <div class="num-hero-wrap">
-            <span class="num-hero-prefix">$</span>
-            <input id="add-monto" type="text" inputmode="decimal" class="num-hero-input tabular-nums" placeholder="0">
-          </div>
-          <p id="add-monto-hint" style="margin:0;font-size:12px;color:var(--on-surface-variant);"></p>
-        </div>
+  <div class="modal-overlay" id="modalAddNote" role="dialog" aria-modal="true" aria-labelledby="modalAddNoteTitle">
+    <div class="modal"><div class="modal-header"><h2 class="modal-title" id="modalAddNoteTitle">Nueva nota</h2><button class="modal-close" onclick="closeModal('modalAddNote')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><form id="formAddNote" onsubmit="return saveNote(event)"><div class="form-group"><label class="form-label" for="noteTitle">Título *</label><input type="text" id="noteTitle" class="form-input" required placeholder="Título de la nota"></div><div class="form-group"><label class="form-label" for="noteContent">Contenido</label><textarea id="noteContent" class="form-input" rows="4" placeholder="Escribe tu nota aquí..."></textarea></div><div class="form-group"><label class="form-label" for="noteTags">Etiquetas (separadas por comas)</label><input type="text" id="noteTags" class="form-input" placeholder="trabajo, urgente, idea"><p class="form-hint">Opcional. Ej: trabajo, personal, impuestos, sueldos</p></div><div class="error-message" id="noteError"></div></form></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalAddNote')">Cancelar</button><button class="btn-primary" onclick="saveNote()">Guardar</button></div></div></div>
 
-        <div class="autocomplete-wrap">
-          <label class="field-label" for="add-nombre">Nombre del impuesto *</label>
-          <input id="add-nombre" class="field-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="add-suggestions" autocomplete="off" placeholder="Ej: EDELAR (CASA)">
-          <p id="add-nombre-err" style="margin:6px 0 0;font-size:12px;color:var(--danger);display:none;"></p>
-          <ul id="add-suggestions" class="autocomplete-list" role="listbox"></ul>
-        </div>
+  <div class="modal-overlay" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="modalConfirmTitle">
+    <div class="modal"><div class="modal-header"><h2 class="modal-title" id="modalConfirmTitle">Confirmar eliminación</h2><button class="modal-close" onclick="closeModal('modalConfirm')" aria-label="Cerrar"><span class="material-symbols-outlined">close</span></button></div><div class="modal-body"><p id="confirmMessage" style="color: var(--on-surface); margin: 0;"></p></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modalConfirm')">Cancelar</button><button class="btn-primary btn-danger" id="confirmActionBtn">Eliminar</button></div></div></div>
 
-        <div>
-          <label class="field-label" for="add-fecha">Fecha de vencimiento *</label>
-          <input id="add-fecha" type="date" class="field-input tabular-nums" required>
-        </div>
-
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="field-label" style="margin:0;">Medio de pago</span>
-            <span id="add-medio-hint" style="font-size:12px;color:var(--on-surface-variant);"></span>
-          </div>
-          <div id="add-medio-chips" class="chips-row"></div>
-        </div>
-
-        <div class="summary-box">
-          <p class="label-muted" style="margin-bottom:10px;">Resumen</p>
-          <div id="add-summary" style="font-size:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
-          <label class="confirm-check" style="margin-top:10px;border-top:1px solid rgba(197,196,219,0.5);padding-top:10px;">
-            <input type="checkbox" id="add-confirm">
-            <span>Confirmo los datos</span>
-          </label>
-        </div>
-
-        <div style="display:flex;justify-content:flex-end;gap:12px;">
-          <button type="button" class="btn btn-outline" id="btn-cancel-add">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="btn-submit-add" disabled>Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Marcar Como Pagado -->
-  <div id="modal-pay-tax" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pay-tax-heading">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="pay-tax-heading" class="screen-title">Marcar como pagado</h2>
-        <button type="button" class="icon-btn" id="btn-close-pay" aria-label="Cerrar">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <div style="margin-top:20px;display:flex;flex-direction:column;gap:20px;">
-        <div style="text-align:center;">
-          <p id="pay-name" class="label-muted"></p>
-          <p id="pay-amount" class="tabular-nums" style="margin:8px 0 0;font-size:56px;font-weight:400;letter-spacing:-0.04em;line-height:1;"></p>
-        </div>
-        <div id="pay-details" class="summary-box" style="font-size:14px;display:flex;flex-direction:column;gap:8px;"></div>
-        <label class="confirm-check" style="padding:0 8px;">
-          <input type="checkbox" id="pay-confirm">
-          <span>Confirmo los datos</span>
-        </label>
-        <div style="display:flex;justify-content:flex-end;gap:12px;">
-          <button type="button" class="btn btn-outline" id="btn-cancel-pay">Cancelar</button>
-          <button type="button" class="btn btn-primary" id="btn-submit-pay" disabled>Marcar pagado</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Detalle Impuesto Pagado / Detalle Sueldo -->
-  <div id="modal-detail" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-heading">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="detail-heading" class="screen-title">Detalle</h2>
-        <button type="button" class="icon-btn" id="btn-close-detail" aria-label="Cerrar">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <div id="detail-body" style="margin-top:20px;"></div>
-    </div>
-  </div>
+  <div class="toast-container" id="toastContainer"></div>
 
   <script>
-    (function () {
-      'use strict';
+    // ===== ESTADO GLOBAL =====
+    const state = {
+      taxes: [],
+      salaries: [],
+      notes: [],
+      calcHistory: [],
+      calcExpression: '',
+      calcResult: '0',
+      currentNoteId: null,
+      pendingDelete: null
+    };
 
-      var BASE_PAYMENT_METHODS = ['BRUBANK', 'MERCADO PAGO', 'TRANSFERENCIA', 'EFECTIVO'];
-      var CACHE_SHORT_MS = 30000;
-      var CACHE_SUGGESTIONS_MS = 300000;
+    // ===== UTILIDADES =====
+    const fmt = (n) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2 }).format(n);
+    const fmtNum = (n) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2 }).format(n);
 
-      var state = {
-        taxes: [],
-        taxesFetchedAt: 0,
-        suggestions: [],
-        suggestionsFetchedAt: 0,
-        salaries: [],
-        salariesFetchedAt: 0,
-        salaryStats: null,
-        notes: [],
-        notesFetchedAt: 0,
-        taxFilter: localStorage.getItem('boro_tax_filter') || 'TODOS',
-        taxSearch: '',
-        noteSearch: '',
-        showAllTaxes: false,
-        showMa: localStorage.getItem('boro_show_ma') === '1',
-        showSueldos: localStorage.getItem('boro_show_sueldos') === '1',
-        showNotas: localStorage.getItem('boro_show_notas') === '1',
-        showAllSalaries: false,
-        taxChartRange: '6M',
-        taxChartMode: 'TOP5',
-        taxChartCustom: [],
-        salaryChartRange: '2A',
-        selectedMethod: 'BRUBANK',
-        payTarget: null,
-        sugFiltered: [],
-        sugIndex: 0,
-        taxChartInstance: null,
-        salaryChartInstance: null
-      };
-
-      function $(id) {
-        return document.getElementById(id);
+    function parseAmount(val) {
+      if (typeof val === 'number') return isFinite(val) ? val : 0;
+      const s = String(val == null ? '' : val).trim().replace(/[^0-9.,-]/g, '');
+      if (!s) return 0;
+      if (s.includes(',') && s.includes('.')) {
+        return parseFloat(s.split('.').join('').replace(',', '.')) || 0;
       }
-
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      if (s.includes(',')) {
+        return parseFloat(s.replace(',', '.')) || 0;
       }
-
-      function getTodayISO() {
-        var now = new Date();
-        return now.getFullYear() + '-' +
-          String(now.getMonth() + 1).padStart(2, '0') + '-' +
-          String(now.getDate()).padStart(2, '0');
+      const dotParts = s.split('.');
+      if (dotParts.length > 2 || (dotParts.length === 2 && dotParts[1].length === 3)) {
+        return parseFloat(dotParts.join('')) || 0;
       }
+      return parseFloat(s) || 0;
+    }
 
-      function parseFlexibleDate(raw) {
-        var s = String(raw || '').trim().split(' ')[0];
-        var dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
-        if (dmy) {
-          var d = dmy[1].padStart(2, '0');
-          var m = dmy[2].padStart(2, '0');
-          var y = dmy[3];
-          var iso = y + '-' + m + '-' + d;
-          return { iso: iso, ts: new Date(iso + 'T00:00:00').getTime() || 0, display: d + '/' + m + '/' + y };
-        }
-        var isoM = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-        if (isoM) {
-          return { iso: s, ts: new Date(s + 'T00:00:00').getTime() || 0, display: isoM[3] + '/' + isoM[2] + '/' + isoM[1] };
-        }
-        return { iso: '', ts: 0, display: s };
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast ' + type;
+      toast.innerHTML = '<span class="toast-message">' + escapeHtml(message) + '</span>';
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.animation = 'slideInRight 0.2s ease reverse'; setTimeout(() => toast.remove(), 200); }, 4000);
+    }
+
+    function showError(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (el) { el.textContent = message; el.classList.add('visible'); }
+    }
+    function clearError(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) { el.textContent = ''; el.classList.remove('visible'); }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+      document.querySelectorAll('#' + id + ' .error-message').forEach(e => { e.textContent = ''; e.classList.remove('visible'); });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.pill-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.getElementById('section-' + tab).classList.add('active');
+      const btn = document.getElementById('tab-' + tab);
+      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hasAppsScript() {
+      return typeof google !== 'undefined' && google.script && google.script.run;
+    }
+
+    // ===== CARGA INICIAL =====
+    async function loadAll() {
+      loadCalcHistory();
+      if (!hasAppsScript()) {
+        renderTaxes();
+        renderSalaries();
+        renderNotes();
+        return;
       }
-
-      function formatMonthLabel(ym) {
-        var parts = ym.split('-');
-        var months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-        var idx = parseInt(parts[1], 10) - 1;
-        return (months[idx] || parts[1]) + ' ' + (parts[0] ? parts[0].slice(2) : '');
+      try {
+        await Promise.all([loadTaxes(), loadSalaries(), loadNotes()]);
+        loadTaxSuggestions();
+      } catch (e) {
+        console.error('Error cargando datos:', e);
+        showToast('Error al cargar datos', 'error');
       }
+    }
 
-      function parseARNumber(raw) {
-        if (typeof raw === 'number') return isFinite(raw) ? raw : 0;
-        var s = String(raw == null ? '' : raw).trim().replace(/^--+/, '-');
-        if (!s) return 0;
-        var neg = s.charAt(0) === '-';
-        s = s.replace(/[^\d.,]/g, '');
-        if (!s) return 0;
-        if (s.indexOf(',') !== -1 && s.indexOf('.') !== -1) {
-          s = s.replace(/\./g, '').replace(',', '.');
-        } else if (s.indexOf(',') !== -1) {
-          s = s.replace(',', '.');
-        } else if (s.indexOf('.') !== -1) {
-          var parts = s.split('.');
-          if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
-            s = s.replace(/\./g, '');
-          }
-        }
-        var n = parseFloat(s);
-        return isFinite(n) ? (neg ? -n : n) : 0;
-      }
-
-      function parseCeilInt(raw) {
-        var n = parseARNumber(raw);
-        return isFinite(n) && n > 0 ? Math.ceil(n) : 0;
-      }
-
-      function formatCurrency(val, decimals) {
-        var num = isFinite(val) ? val : 0;
-        return '$' + new Intl.NumberFormat('es-AR', {
-          minimumFractionDigits: decimals ? 2 : 0,
-          maximumFractionDigits: decimals ? 2 : 0
-        }).format(num);
-      }
-
-      function getUrgency(iso) {
-        if (!iso) return { label: 'Sin fecha', overdue: false, soon: false };
-        var todayMs = new Date(getTodayISO() + 'T00:00:00').getTime();
-        var dueMs = new Date(iso + 'T00:00:00').getTime();
-        var diff = Math.round((dueMs - todayMs) / 86400000);
-        if (diff < -1) return { label: 'Vencido hace ' + Math.abs(diff) + ' días', overdue: true, soon: false };
-        if (diff === -1) return { label: 'Venció ayer', overdue: true, soon: false };
-        if (diff === 0) return { label: 'Vence hoy', overdue: false, soon: true };
-        if (diff === 1) return { label: 'Vence mañana', overdue: false, soon: true };
-        if (diff <= 3) return { label: 'Vence en ' + diff + ' días', overdue: false, soon: true };
-        return { label: 'Vence en ' + diff + ' días', overdue: false, soon: false };
-      }
-
-      function showToast(msg, type) {
-        var stack = $('toast-stack');
-        var el = document.createElement('div');
-        el.className = 'toast-item toast-' + (type || 'info');
-        el.innerHTML = '<span>' + escapeHtml(msg) + '</span>' +
-          '<button type="button" class="icon-btn" style="width:32px;height:32px;" aria-label="Cerrar">' +
-          '<span class="material-symbols-outlined">close</span></button>';
-        el.querySelector('button').onclick = function () { el.remove(); };
-        stack.appendChild(el);
-        setTimeout(function () { if (el.parentNode) el.remove(); }, 4500);
-      }
-
-      // ================= DATA LOADERS =================
-
-      function loadTaxes(force) {
-        var now = Date.now();
-        if (!force && state.taxes.length && now - state.taxesFetchedAt < CACHE_SHORT_MS) {
-          renderTaxesModule();
-          return;
-        }
+    // ===== IMPUESTOS =====
+    function loadTaxes() {
+      return new Promise((resolve, reject) => {
         google.script.run
-          .withSuccessHandler(function (rows) {
-            state.taxesFetchedAt = Date.now();
-            state.taxes = (rows || []).map(function (r, idx) {
-              var rawDate = String(r[1] || '').trim();
-              var rawAmount = String(r[2] || '').trim();
-              var rawMethod = String(r[3] || '').trim();
-              var dt = parseFlexibleDate(rawDate);
-              var amt = parseCeilInt(rawAmount);
-              var rawStatus = String(r[4] || '').trim().toUpperCase();
-              var status = (rawStatus === 'PENDIENTE' || rawStatus === 'VENCIDO SIN PAGAR') ? 'PENDIENTE' : 'PAGADO';
-              var urg = getUrgency(dt.iso);
-              return {
-                idx: idx,
-                name: String(r[0] || '').trim(),
-                rawDate: rawDate,
-                rawAmount: rawAmount,
-                rawMethod: rawMethod,
-                dateStr: dt.display || rawDate,
-                isoDate: dt.iso,
-                ts: dt.ts,
-                amount: amt,
-                method: (rawMethod || 'BRUBANK').toUpperCase(),
-                status: status,
-                derived: status === 'PENDIENTE' ? (urg.overdue ? 'VENCIDO' : 'PENDIENTE') : 'PAGADO',
-                soon: status === 'PENDIENTE' && urg.soon,
-                urgencyLabel: urg.label,
-                notes: String(r[5] || '').trim()
-              };
-            }).sort(function (a, b) {
-              if (a.status !== b.status) return a.status === 'PENDIENTE' ? -1 : 1;
-              if (a.status === 'PENDIENTE') return a.ts - b.ts || a.name.localeCompare(b.name, 'es');
-              return b.ts - a.ts || b.idx - a.idx;
-            });
-            renderTaxesModule();
+          .withSuccessHandler(data => {
+            state.taxes = data || [];
+            renderTaxes();
+            resolve();
           })
-          .withFailureHandler(function (err) {
-            var msg = err && err.message ? err.message : String(err || 'Error desconocido');
-            showToast('Error al cargar impuestos: ' + msg, 'danger');
-            $('hero-container').innerHTML =
-              '<p class="label-muted" style="color:var(--danger);">Error de carga</p>' +
-              '<p style="margin:10px 0 16px;">No se pudieron obtener los impuestos desde Google Sheets.</p>' +
-              '<button type="button" class="btn btn-outline" id="btn-retry-taxes">Reintentar</button>';
-            $('btn-retry-taxes').onclick = function () { loadTaxes(true); };
-          })
+          .withFailureHandler(err => { console.error(err); reject(err); })
           .obtenerImpuestos();
-      }
+      });
+    }
 
-      function loadSuggestions(force) {
-        var now = Date.now();
-        if (!force && state.suggestions.length && now - state.suggestionsFetchedAt < CACHE_SUGGESTIONS_MS) {
-          return;
-        }
-        google.script.run
-          .withSuccessHandler(function (list) {
-            state.suggestionsFetchedAt = Date.now();
-            state.suggestions = Array.from(new Set((list || []).map(function (x) { return String(x || '').trim(); }).filter(Boolean)))
-              .sort(function (a, b) { return a.localeCompare(b, 'es'); });
-          })
-          .withFailureHandler(function (err) {
-            showToast('Error al cargar sugerencias: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .obtenerSugerenciasImpuestos();
-      }
-
-      function loadSalaries(force) {
-        var now = Date.now();
-        if (!force && state.salaries.length && now - state.salariesFetchedAt < CACHE_SHORT_MS) {
-          renderSueldosModule();
-          return;
-        }
-        google.script.run
-          .withSuccessHandler(function (rows) {
-            state.salariesFetchedAt = Date.now();
-            state.salaries = (rows || []).map(function (r, idx) {
-              var dt = parseFlexibleDate(r[1]);
-              return {
-                idx: idx,
-                raw: r,
-                periodo: String(r[0] || ''),
-                fechaDisplay: dt.display || String(r[1] || ''),
-                rawFecha: String(r[1] || ''),
-                isoDate: dt.iso,
-                ts: dt.ts,
-                basico: parseARNumber(r[2]),
-                horas: parseARNumber(r[3]),
-                aumento: String(r[4] || ''),
-                antigPorc: parseARNumber(r[5]),
-                antigPesos: parseARNumber(r[6]),
-                heCant: parseARNumber(r[7]),
-                vhe: parseARNumber(r[8]),
-                totalHe: parseARNumber(r[9]),
-                aportes: Math.abs(parseARNumber(r[10])),
-                adelantos: Math.abs(parseARNumber(r[11])),
-                aguinaldo: parseARNumber(r[12]),
-                bonoNoRem: parseARNumber(r[13]),
-                bonoRem: parseARNumber(r[14]),
-                otros: parseARNumber(r[15]),
-                descOtros: String(r[16] || ''),
-                bruto: parseARNumber(r[17]),
-                neto: parseARNumber(r[18]),
-                notas: String(r[19] || '')
-              };
-            }).sort(function (a, b) { return b.ts - a.ts; });
-            renderSueldosModule();
-          })
-          .withFailureHandler(function (err) {
-            showToast('Error al cargar sueldos: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .obtenerSueldos();
-
-        google.script.run
-          .withSuccessHandler(function (stats) {
-            state.salaryStats = stats;
-            renderSueldosStats();
-          })
-          .obtenerEstadisticasSueldos();
-      }
-
-      function loadNotes(force) {
-        var now = Date.now();
-        if (!force && state.notes.length && now - state.notesFetchedAt < CACHE_SHORT_MS) {
-          renderNotasModule();
-          return;
-        }
-        google.script.run
-          .withSuccessHandler(function (rows) {
-            state.notesFetchedAt = Date.now();
-            state.notes = (rows || []).map(function (r) {
-              return {
-                title: String(r[0] || ''),
-                content: String(r[1] || ''),
-                dateStr: String(r[2] || ''),
-                id: String(r[3] || '')
-              };
-            });
-            renderNotasModule();
-          })
-          .withFailureHandler(function (err) {
-            showToast('Error al cargar notas: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .obtenerNotas();
-      }
-
-      // ================= RENDER IMPUESTOS =================
-
-      function renderTaxesModule() {
-        renderHero();
-        renderMaSummary();
-        renderFilterChips();
-        renderTaxList();
-        renderTaxChart();
-      }
-
-      function renderHero() {
-        var pending = state.taxes.filter(function (t) { return t.status === 'PENDIENTE'; });
-        var totalPending = pending.reduce(function (s, t) { return s + t.amount; }, 0);
-        var overdueCount = pending.filter(function (t) { return t.derived === 'VENCIDO'; }).length;
-        var soonCount = pending.filter(function (t) { return t.soon; }).length;
-        var urgent = pending[0];
-        var wrap = $('hero-container');
-
-        if (!urgent) {
-          wrap.innerHTML =
-            '<p class="label-muted">Próximo vencimiento</p>' +
-            '<div class="hero-amount tabular-nums">$0</div>' +
-            '<p style="margin:0;font-size:16px;">Sin impuestos pendientes por pagar.</p>' +
-            '<p class="label-muted tabular-nums" style="margin-top:12px;">0 pendientes · $0 total pendiente</p>';
-          return;
-        }
-
-        var urgColor = urgent.derived === 'VENCIDO' ? 'var(--danger)' : (urgent.soon ? 'var(--warning)' : 'var(--primary)');
-        var alertsHtml = '';
-        if (overdueCount > 0 || soonCount > 0) {
-          alertsHtml = '<p style="margin:6px 0 0;font-size:12px;font-weight:500;">' +
-            (overdueCount > 0 ? '<span style="color:var(--danger);">' + overdueCount + (overdueCount === 1 ? ' vencido' : ' vencidos') + '</span>' : '') +
-            (overdueCount > 0 && soonCount > 0 ? ' · ' : '') +
-            (soonCount > 0 ? '<span style="color:var(--warning);">' + soonCount + ' por vencer en ≤ 3 días</span>' : '') +
-            '</p>';
-        }
-
-        wrap.innerHTML =
-          '<p class="label-muted">Próximo vencimiento · <span style="color:' + urgColor + ';">' + escapeHtml(urgent.urgencyLabel) + '</span></p>' +
-          '<button type="button" class="hero-trigger" id="btn-hero-pay">' +
-            '<div class="hero-amount tabular-nums">' + formatCurrency(urgent.amount) + '</div>' +
-            '<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;">' +
-              '<span class="screen-title hero-title">' + escapeHtml(urgent.name) + '</span>' +
-              '<span style="font-size:14px;color:var(--on-surface-variant);" class="tabular-nums">' + escapeHtml(urgent.dateStr) + ' · ' + escapeHtml(urgent.method) + '</span>' +
-            '</div>' +
-          '</button>' +
-          '<div class="hero-footer">' +
-            '<div>' +
-              '<p class="label-muted tabular-nums">' + pending.length + ' ' + (pending.length === 1 ? 'pendiente' : 'pendientes') + ' · ' + formatCurrency(totalPending) + ' total pendiente</p>' +
-              alertsHtml +
-            '</div>' +
-            '<button type="button" class="btn btn-primary" id="btn-hero-mark-paid">Marcar pagado</button>' +
-          '</div>';
-
-        $('btn-hero-pay').onclick = function () { openPayModal(urgent); };
-        $('btn-hero-mark-paid').onclick = function () { openPayModal(urgent); };
-      }
-
-      function renderMaSummary() {
-        var sec = $('ma-section');
-        if (!state.showMa) {
-          sec.classList.add('hidden');
-          return;
-        }
-        sec.classList.remove('hidden');
-        var maItems = state.taxes.filter(function (t) {
-          return t.status === 'PENDIENTE' && t.name.toUpperCase().indexOf('MA') === 0;
-        });
-        var total = maItems.reduce(function (s, t) { return s + t.amount; }, 0);
-        $('ma-total').textContent = formatCurrency(total);
-        $('ma-count').textContent = maItems.length + (maItems.length === 1 ? ' pendiente' : ' pendientes');
-
-        var list = $('ma-list');
-        if (!maItems.length) {
-          list.innerHTML = '<li style="padding:16px 0;font-size:14px;color:var(--on-surface-variant);">No hay impuestos MA pendientes o vencidos.</li>';
-          return;
-        }
-        list.innerHTML = maItems.map(function (t, i) {
-          var urgColor = t.derived === 'VENCIDO' ? 'var(--danger)' : 'var(--ma)';
-          return '<li class="open-row-item" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;">' +
-            '<div class="row-main">' +
-              '<p class="row-title" style="font-weight:500;">' + escapeHtml(t.name) + '</p>' +
-              '<p class="row-meta tabular-nums">' + escapeHtml(t.dateStr) + ' · ' + escapeHtml(t.method) + ' · <span style="color:' + urgColor + ';">' + escapeHtml(t.urgencyLabel) + '</span></p>' +
-            '</div>' +
-            '<div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">' +
-              '<span class="row-amount tabular-nums">' + formatCurrency(t.amount) + '</span>' +
-              '<button type="button" class="btn btn-ma" data-ma-idx="' + i + '" style="min-height:40px;padding:8px 16px;font-size:13px;">Pagar ahora</button>' +
-            '</div>' +
-          '</li>';
-        }).join('');
-
-        list.querySelectorAll('[data-ma-idx]').forEach(function (btn) {
-          btn.onclick = function () {
-            openPayModal(maItems[Number(btn.getAttribute('data-ma-idx'))]);
-          };
-        });
-      }
-
-      function getAllFilterMethods() {
-        var methods = BASE_PAYMENT_METHODS.slice();
-        state.taxes.forEach(function (t) {
-          if (t.method && methods.indexOf(t.method) === -1) {
-            methods.push(t.method);
-          }
-        });
-        return methods;
-      }
-
-      function renderFilterChips() {
-        var total = state.taxes.length;
-        var pending = state.taxes.filter(function (t) { return t.status === 'PENDIENTE'; }).length;
-        var overdue = state.taxes.filter(function (t) { return t.derived === 'VENCIDO'; }).length;
-        var paid = state.taxes.filter(function (t) { return t.status === 'PAGADO'; }).length;
-
-        var items = [
-          { key: 'TODOS', label: 'Todos ' + total },
-          { key: 'PENDIENTE', label: 'Pendientes ' + pending },
-          { key: 'VENCIDO', label: 'Vencidos ' + overdue },
-          { key: 'PAGADO', label: 'Pagados ' + paid }
-        ].concat(getAllFilterMethods().map(function (m) { return { key: m, label: m }; }));
-
-        var validKeys = items.map(function (it) { return it.key; });
-        if (validKeys.indexOf(state.taxFilter) === -1) {
-          state.taxFilter = 'TODOS';
-          localStorage.setItem('boro_tax_filter', 'TODOS');
-        }
-
-        var row = $('tax-filter-chips');
-        row.innerHTML = items.map(function (it) {
-          var cls = 'chip';
-          if (state.taxFilter === it.key) {
-            cls += it.key === 'VENCIDO' ? ' active-danger' : ' active';
-          }
-          return '<button type="button" role="tab" aria-selected="' + (state.taxFilter === it.key ? 'true' : 'false') + '" class="' + cls + '" data-filter="' + escapeHtml(it.key) + '">' + escapeHtml(it.label) + '</button>';
-        }).join('');
-
-        row.querySelectorAll('[data-filter]').forEach(function (btn) {
-          btn.onclick = function () {
-            state.taxFilter = btn.getAttribute('data-filter');
-            state.showAllTaxes = false;
-            localStorage.setItem('boro_tax_filter', state.taxFilter);
-            renderFilterChips();
-            renderTaxList();
-          };
-        });
-      }
-
-      function renderTaxList() {
-        var q = state.taxSearch.trim().toLowerCase();
-        var methods = getAllFilterMethods();
-        var filtered = state.taxes.filter(function (t) {
-          if (state.taxFilter === 'PENDIENTE' && t.status !== 'PENDIENTE') return false;
-          if (state.taxFilter === 'VENCIDO' && t.derived !== 'VENCIDO') return false;
-          if (state.taxFilter === 'PAGADO' && t.status !== 'PAGADO') return false;
-          if (methods.indexOf(state.taxFilter) !== -1 && t.method !== state.taxFilter) return false;
-          if (q && t.name.toLowerCase().indexOf(q) === -1 && t.method.toLowerCase().indexOf(q) === -1 && t.dateStr.indexOf(q) === -1) return false;
-          return true;
-        });
-
-        $('taxes-count').textContent = filtered.length + (filtered.length === 1 ? ' registro' : ' registros');
-        var pendingLen = filtered.filter(function (t) { return t.status === 'PENDIENTE'; }).length;
-        var limit = state.showAllTaxes || q || state.taxFilter === 'PENDIENTE' || state.taxFilter === 'VENCIDO' ? filtered.length : pendingLen + 25;
-        var visible = filtered.slice(0, limit);
-
-        var list = $('tax-list');
-        if (!visible.length) {
-          list.innerHTML =
-            '<li class="card" style="text-align:center;color:var(--on-surface-variant);">' +
-              '<p style="margin:0 0 12px;">No hay registros con este filtro.</p>' +
-              '<button type="button" class="btn btn-outline" id="btn-reset-tax-filter">Ver todos</button>' +
-            '</li>';
-          $('btn-reset-tax-filter').onclick = function () {
-            state.taxFilter = 'TODOS';
-            state.taxSearch = '';
-            $('tax-search').value = '';
-            $('btn-clear-tax-search').classList.add('hidden');
-            localStorage.setItem('boro_tax_filter', 'TODOS');
-            renderFilterChips();
-            renderTaxList();
-          };
-          $('tax-more-wrap').classList.add('hidden');
-          return;
-        }
-
-        list.innerHTML = visible.map(function (t, i) {
-          var pillClass = t.derived === 'VENCIDO' ? 'status-overdue' : (t.status === 'PENDIENTE' ? 'status-pending' : 'status-paid');
-          var pillText = t.derived === 'VENCIDO' ? 'Vencido' : (t.status === 'PENDIENTE' ? 'Pendiente' : 'Pagado');
-          var extraUrg = t.derived === 'VENCIDO'
-            ? ' · <span style="color:var(--danger);">' + escapeHtml(t.urgencyLabel) + '</span>'
-            : (t.soon ? ' · <span style="color:var(--warning);">' + escapeHtml(t.urgencyLabel) + '</span>' : '');
-          return '<li class="open-row-item">' +
-            '<button type="button" class="open-row-btn" data-tax-idx="' + i + '">' +
-              '<div class="row-main">' +
-                '<p class="row-title">' + escapeHtml(t.name) + '</p>' +
-                '<p class="row-meta tabular-nums">' + escapeHtml(t.dateStr) + ' · ' + escapeHtml(t.method) + extraUrg + '</p>' +
-              '</div>' +
-              '<div class="row-right">' +
-                '<span class="row-amount tabular-nums">' + formatCurrency(t.amount) + '</span>' +
-                '<span class="status-pill ' + pillClass + '">' + pillText + '</span>' +
-              '</div>' +
-            '</button>' +
-          '</li>';
-        }).join('');
-
-        list.querySelectorAll('[data-tax-idx]').forEach(function (btn) {
-          btn.onclick = function () {
-            var item = visible[Number(btn.getAttribute('data-tax-idx'))];
-            if (item.status === 'PENDIENTE') openPayModal(item);
-            else openTaxDetailModal(item);
-          };
-        });
-
-        var moreWrap = $('tax-more-wrap');
-        if (visible.length < filtered.length) {
-          moreWrap.classList.remove('hidden');
-          $('btn-show-all-taxes').textContent = 'Ver los ' + filtered.length + ' registros';
-        } else {
-          moreWrap.classList.add('hidden');
-        }
-      }
-
-      function renderTaxChart() {
-        var paid = state.taxes.filter(function (t) { return t.status === 'PAGADO' && t.isoDate; });
-        var totals = {};
-        paid.forEach(function (t) { totals[t.name] = (totals[t.name] || 0) + t.amount; });
-        var ranked = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
-        if (!state.taxChartCustom.length && ranked.length) {
-          state.taxChartCustom = ranked.slice(0, 3);
-        }
-
-        var customBox = $('tax-chart-custom');
-        if (state.taxChartMode === 'PERSONALIZAR') {
-          customBox.classList.remove('hidden');
-          customBox.innerHTML = ranked.map(function (name) {
-            var active = state.taxChartCustom.indexOf(name) !== -1;
-            return '<button type="button" class="chip ' + (active ? 'active-primary' : '') + '" data-cname="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>';
-          }).join('');
-          customBox.querySelectorAll('[data-cname]').forEach(function (b) {
-            b.onclick = function () {
-              var n = b.getAttribute('data-cname');
-              var pos = state.taxChartCustom.indexOf(n);
-              if (pos === -1) state.taxChartCustom.push(n);
-              else state.taxChartCustom.splice(pos, 1);
-              renderTaxChart();
-            };
+    function loadTaxSuggestions() {
+      google.script.run
+        .withSuccessHandler(data => {
+          const dl = document.getElementById('taxSuggestions');
+          dl.innerHTML = '';
+          (data || []).forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            dl.appendChild(opt);
           });
-        } else {
-          customBox.classList.add('hidden');
-        }
+        })
+        .obtenerSugerenciasImpuestos();
+    }
 
-        var selectedNames = state.taxChartMode === 'TOP5' ? ranked.slice(0, 5) : (state.taxChartMode === 'TODOS' ? ranked : state.taxChartCustom);
-        var cutoffYm = null;
-        if (state.taxChartRange !== 'TODO') {
-          var monthsBack = state.taxChartRange === '3M' ? 3 : (state.taxChartRange === '6M' ? 6 : 12);
-          var now = new Date();
-          var d = new Date(now.getFullYear(), now.getMonth() - (monthsBack - 1), 1);
-          cutoffYm = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-        }
+    function renderTaxes() {
+      const tbody = document.getElementById('taxBody');
+      const empty = document.getElementById('taxEmpty');
+      const table = document.getElementById('taxTable');
 
-        var monthsMap = {};
-        var seriesMap = {};
-        paid.forEach(function (t) {
-          if (selectedNames.indexOf(t.name) === -1) return;
-          var ym = t.isoDate.slice(0, 7);
-          if (cutoffYm && ym < cutoffYm) return;
-          monthsMap[ym] = true;
-          if (!seriesMap[t.name]) seriesMap[t.name] = {};
-          seriesMap[t.name][ym] = (seriesMap[t.name][ym] || 0) + t.amount;
-        });
-
-        var sortedMonths = Object.keys(monthsMap).sort();
-        var palette = ['#0000ff', '#800080', '#1c1b1b', '#008000', '#cc7700', '#cc0000', '#454558', '#3b82f6'];
-        var datasets = selectedNames.filter(function (n) { return !!seriesMap[n]; }).map(function (n, idx) {
-          var c = palette[idx % palette.length];
-          return {
-            label: n,
-            data: sortedMonths.map(function (ym) { return seriesMap[n][ym] != null ? seriesMap[n][ym] : null; }),
-            borderColor: c,
-            backgroundColor: c,
-            borderWidth: 2,
-            pointRadius: 3,
-            tension: 0.25,
-            spanGaps: true
-          };
-        });
-
-        var isEmpty = datasets.length === 0 || sortedMonths.length === 0;
-        $('tax-chart-empty').classList.toggle('hidden', !isEmpty);
-        $('tax-chart-box').classList.toggle('hidden', isEmpty);
-
-        if (isEmpty || typeof Chart === 'undefined') return;
-        if (state.taxChartInstance) state.taxChartInstance.destroy();
-        state.taxChartInstance = new Chart($('taxEvolutionChart').getContext('2d'), {
-          type: 'line',
-          data: { labels: sortedMonths.map(formatMonthLabel), datasets: datasets },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10 } },
-              tooltip: {
-                callbacks: {
-                  label: function (ctx) { return ctx.dataset.label + ': ' + formatCurrency(ctx.parsed.y || 0); }
-                }
-              }
-            },
-            scales: {
-              x: { grid: { display: false } },
-              y: {
-                grid: { color: 'rgba(197,196,219,0.35)' },
-                ticks: { callback: function (v) { return formatCurrency(Number(v)); } }
-              }
-            }
-          }
-        });
-      }
-
-      // ================= RENDER SUELDOS =================
-
-      function renderSueldosStats() {
-        if (!state.salariesFetchedAt && !state.salaries.length) return;
-        var list = state.salaries;
-        var currentYear = String(new Date().getFullYear());
-        var sumNeto = 0, totalYear = 0, maxNeto = 0, maxPeriodo = '—';
-        list.forEach(function (s) {
-          sumNeto += s.neto;
-          if (s.isoDate.indexOf(currentYear) === 0) totalYear += s.neto;
-          if (s.neto > maxNeto) { maxNeto = s.neto; maxPeriodo = s.periodo; }
-        });
-        var avg = list.length ? sumNeto / list.length : 0;
-        var antig = list.length ? list[0].antigPorc : ((state.salaryStats && state.salaryStats.antiguedadActual) || 0);
-
-        $('salary-stats-grid').innerHTML =
-          '<div class="card"><p class="label-muted">Promedio neto</p><p class="stat-value tabular-nums">' + formatCurrency(avg, true) + '</p></div>' +
-          '<div class="card"><p class="label-muted">Total año actual</p><p class="stat-value tabular-nums">' + formatCurrency(totalYear, true) + '</p></div>' +
-          '<div class="card"><p class="label-muted">Mejor sueldo</p><p class="stat-value tabular-nums" style="color:var(--sueldo);">' + formatCurrency(maxNeto, true) + '</p><p style="margin:4px 0 0;font-size:12px;color:var(--on-surface-variant);">' + escapeHtml(maxPeriodo) + '</p></div>' +
-          '<div class="card"><p class="label-muted">Antigüedad actual</p><p class="stat-value tabular-nums">' + antig + '%</p></div>';
-      }
-
-      function renderSueldosModule() {
-        if (!state.showSueldos) return;
-        renderSueldosStats();
-
-        var ordered = state.salaries.slice().sort(function (a, b) { return a.ts - b.ts; });
-        var sliceCount = state.salaryChartRange === '2A' ? 24 : (state.salaryChartRange === '5A' ? 60 : ordered.length);
-        var sliced = ordered.slice(-sliceCount);
-
-        if (typeof Chart !== 'undefined' && sliced.length > 0) {
-          if (state.salaryChartInstance) state.salaryChartInstance.destroy();
-          state.salaryChartInstance = new Chart($('salaryEvolutionChart').getContext('2d'), {
-            type: 'line',
-            data: {
-              labels: sliced.map(function (s) { return s.periodo; }),
-              datasets: [
-                {
-                  label: 'Sueldo Neto',
-                  data: sliced.map(function (s) { return s.neto; }),
-                  borderColor: '#800080',
-                  backgroundColor: '#800080',
-                  borderWidth: 2.5,
-                  tension: 0.25
-                },
-                {
-                  label: 'Sueldo Básico',
-                  data: sliced.map(function (s) { return s.basico; }),
-                  borderColor: '#757589',
-                  backgroundColor: '#757589',
-                  borderWidth: 1.75,
-                  borderDash: [4, 4],
-                  tension: 0.25
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
-              plugins: {
-                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10 } },
-                tooltip: {
-                  callbacks: {
-                    label: function (ctx) { return ctx.dataset.label + ': ' + formatCurrency(ctx.parsed.y || 0, true); }
-                  }
-                }
-              },
-              scales: {
-                x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
-                y: {
-                  grid: { color: 'rgba(197,196,219,0.35)' },
-                  ticks: { callback: function (v) { return formatCurrency(Number(v)); } }
-                }
-              }
-            }
-          });
-        }
-
-        var visible = state.showAllSalaries ? state.salaries : state.salaries.slice(0, 10);
-        var tbody = $('salary-tbody');
-        if (!visible.length) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--on-surface-variant);padding:24px;">No hay sueldos registrados.</td></tr>';
-        } else {
-          tbody.innerHTML = visible.map(function (s, i) {
-            return '<tr class="clickable-row" data-s-idx="' + i + '">' +
-              '<td style="font-weight:500;">' + escapeHtml(s.periodo) + '</td>' +
-              '<td class="text-right tabular-nums">' + formatCurrency(s.basico, true) + '</td>' +
-              '<td class="text-right tabular-nums" style="font-weight:600;">' + formatCurrency(s.neto, true) + '</td>' +
-              '<td class="text-right tabular-nums">' + (s.aguinaldo > 0 ? formatCurrency(s.aguinaldo, true) : '—') + '</td>' +
-              '<td class="text-right tabular-nums">' + (s.totalHe > 0 ? formatCurrency(s.totalHe, true) : '—') + '</td>' +
-            '</tr>';
-          }).join('');
-
-          tbody.querySelectorAll('[data-s-idx]').forEach(function (tr) {
-            tr.onclick = function () {
-              openSalaryDetailModal(visible[Number(tr.getAttribute('data-s-idx'))]);
-            };
-          });
-        }
-
-        var moreWrap = $('salary-more-wrap');
-        if (state.salaries.length > 10) {
-          moreWrap.classList.remove('hidden');
-          $('btn-show-all-salaries').textContent = state.showAllSalaries ? 'Mostrar últimos 10' : 'Ver los ' + state.salaries.length + ' registros';
-        } else {
-          moreWrap.classList.add('hidden');
-        }
-      }
-
-      // ================= RENDER NOTAS =================
-
-      function renderNotasModule() {
-        if (!state.showNotas) return;
-        var list = $('notes-list');
-        var q = state.noteSearch.trim().toLowerCase();
-        var filtered = q
-          ? state.notes.filter(function (n) {
-              return n.title.toLowerCase().indexOf(q) !== -1 || n.content.toLowerCase().indexOf(q) !== -1;
-            })
-          : state.notes;
-
-        if (!filtered.length) {
-          list.innerHTML = '<li class="card" style="text-align:center;color:var(--on-surface-variant);">No hay notas para mostrar.</li>';
-          return;
-        }
-        list.innerHTML = filtered.map(function (n, i) {
-          return '<li class="open-row-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 0;">' +
-            '<div style="flex:1;min-width:220px;">' +
-              '<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;">' +
-                '<strong style="font-size:16px;">' + escapeHtml(n.title) + '</strong>' +
-                '<span class="label-muted tabular-nums">' + escapeHtml(n.dateStr) + '</span>' +
-              '</div>' +
-              '<p style="margin:6px 0 0;font-size:14px;color:var(--on-surface-variant);white-space:pre-wrap;">' + escapeHtml(n.content || 'Sin contenido') + '</p>' +
-            '</div>' +
-            '<button type="button" class="btn btn-danger-outline" data-note-del="' + i + '">Eliminar</button>' +
-          '</li>';
-        }).join('');
-
-        list.querySelectorAll('[data-note-del]').forEach(function (btn) {
-          btn.onclick = function () {
-            var n = filtered[Number(btn.getAttribute('data-note-del'))];
-            if (btn.getAttribute('data-armed') !== '1') {
-              btn.setAttribute('data-armed', '1');
-              btn.className = 'btn btn-danger-solid';
-              btn.textContent = 'Confirmar';
-              return;
-            }
-            btn.disabled = true;
-            google.script.run
-              .withSuccessHandler(function () {
-                showToast('Nota eliminada.', 'success');
-                loadNotes(true);
-              })
-              .withFailureHandler(function (err) {
-                btn.disabled = false;
-                showToast('Error al eliminar: ' + (err && err.message ? err.message : err), 'danger');
-              })
-              .eliminarNota(n.title, n.content, n.dateStr);
-          };
-        });
-      }
-
-      // ================= MODALES =================
-
-      function getDefaultMethod(name) {
-        var match = state.taxes.filter(function (t) { return t.name === name; }).sort(function (a, b) { return b.ts - a.ts; })[0];
-        if (match && BASE_PAYMENT_METHODS.indexOf(match.method) !== -1) return match.method;
-        return 'BRUBANK';
-      }
-
-      function renderMethodChips() {
-        var box = $('add-medio-chips');
-        box.innerHTML = BASE_PAYMENT_METHODS.map(function (m) {
-          return '<button type="button" class="chip ' + (state.selectedMethod === m ? 'active-primary' : '') + '" data-pm="' + m + '">' + m + '</button>';
-        }).join('');
-        box.querySelectorAll('[data-pm]').forEach(function (btn) {
-          btn.onclick = function () {
-            state.selectedMethod = btn.getAttribute('data-pm');
-            renderMethodChips();
-            updateAddSummary();
-          };
-        });
-      }
-
-      function getMatchedSuggestion() {
-        var val = $('add-nombre').value.trim().toLowerCase();
-        if (!val) return null;
-        for (var i = 0; i < state.suggestions.length; i++) {
-          if (state.suggestions[i].toLowerCase() === val) return state.suggestions[i];
-        }
-        return null;
-      }
-
-      function updateAddSummary() {
-        var canonical = getMatchedSuggestion();
-        var amt = parseCeilInt($('add-monto').value);
-        var fecha = $('add-fecha').value;
-        var hasDec = /[.,]\d+/.test($('add-monto').value);
-        $('add-monto-hint').textContent = amt > 0
-          ? (hasDec ? 'Se redondea hacia arriba a ' + formatCurrency(amt) : 'Importe entero: ' + formatCurrency(amt))
-          : 'Ingresá el importe entero';
-
-        $('add-summary').innerHTML =
-          '<span style="color:var(--on-surface-variant);">Impuesto</span><span style="text-align:right;font-weight:500;">' + escapeHtml(canonical || '—') + '</span>' +
-          '<span style="color:var(--on-surface-variant);">Vencimiento</span><span style="text-align:right;font-weight:500;" class="tabular-nums">' + escapeHtml(fecha ? parseFlexibleDate(fecha).display : '—') + '</span>' +
-          '<span style="color:var(--on-surface-variant);">Monto entero</span><span style="text-align:right;font-weight:600;" class="tabular-nums">' + (amt > 0 ? formatCurrency(amt) : '—') + '</span>' +
-          '<span style="color:var(--on-surface-variant);">Medio · Estado</span><span style="text-align:right;font-weight:500;">' + escapeHtml(state.selectedMethod) + ' · PENDIENTE</span>';
-
-        $('btn-submit-add').disabled = !(canonical && fecha && amt > 0 && $('add-confirm').checked);
-      }
-
-      function openAddTaxModal() {
-        loadSuggestions(false);
-        $('add-tax-form').reset();
-        $('add-fecha').value = getTodayISO();
-        $('add-nombre-err').style.display = 'none';
-        $('add-medio-hint').textContent = '';
-        $('btn-submit-add').textContent = 'Guardar';
-        state.selectedMethod = 'BRUBANK';
-        renderMethodChips();
-        updateAddSummary();
-        $('modal-add-tax').classList.add('open');
-        setTimeout(function () { $('add-nombre').focus(); }, 60);
-      }
-
-      function openPayModal(tax) {
-        state.payTarget = tax;
-        $('pay-name').textContent = tax.name;
-        $('pay-amount').textContent = formatCurrency(tax.amount);
-        $('pay-details').innerHTML =
-          '<div style="display:flex;justify-content:space-between;"><span style="color:var(--on-surface-variant);">Vencimiento</span><span class="tabular-nums" style="font-weight:500;">' + escapeHtml(tax.dateStr) + '</span></div>' +
-          '<div style="display:flex;justify-content:space-between;"><span style="color:var(--on-surface-variant);">Medio</span><span style="font-weight:500;">' + escapeHtml(tax.method) + '</span></div>' +
-          '<div style="display:flex;justify-content:space-between;"><span style="color:var(--on-surface-variant);">Estado</span><span style="font-weight:600;color:' + (tax.derived === 'VENCIDO' ? 'var(--danger)' : 'var(--primary)') + ';">' + escapeHtml(tax.derived) + '</span></div>';
-        $('pay-confirm').checked = false;
-        $('btn-submit-pay').disabled = true;
-        $('btn-submit-pay').textContent = 'Marcar pagado';
-        $('modal-pay-tax').classList.add('open');
-      }
-
-      function openTaxDetailModal(tax) {
-        $('detail-heading').textContent = 'Detalle de pago';
-        $('detail-body').innerHTML =
-          '<div style="text-align:center;margin-bottom:20px;">' +
-            '<p class="label-muted">' + escapeHtml(tax.name) + '</p>' +
-            '<p class="tabular-nums" style="margin:8px 0 0;font-size:52px;font-weight:400;letter-spacing:-0.04em;line-height:1;">' + formatCurrency(tax.amount) + '</p>' +
-          '</div>' +
-          '<div class="summary-box" style="font-size:14px;display:flex;flex-direction:column;gap:10px;">' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:var(--on-surface-variant);">Fecha</span><span class="tabular-nums">' + escapeHtml(tax.dateStr) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:var(--on-surface-variant);">Medio</span><span>' + escapeHtml(tax.method) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:var(--on-surface-variant);">Estado</span><span>PAGADO</span></div>' +
-            (tax.notes ? '<div style="border-top:1px solid rgba(197,196,219,0.5);padding-top:8px;"><span class="label-muted">Observaciones</span><p style="margin:4px 0 0;">' + escapeHtml(tax.notes) + '</p></div>' : '') +
-          '</div>';
-        $('modal-detail').classList.add('open');
-      }
-
-      function openSalaryDetailModal(s) {
-        $('detail-heading').textContent = 'Recibo ' + s.periodo;
-        var pairs = [
-          ['Fecha', s.fechaDisplay],
-          ['Básico', formatCurrency(s.basico, true)],
-          ['Horas semanales', s.horas],
-          ['% Aumento', s.aumento || '—'],
-          ['% Antigüedad', s.antigPorc + '%'],
-          ['Antigüedad $', formatCurrency(s.antigPesos, true)],
-          ['HE Cant.', s.heCant],
-          ['Valor HE', formatCurrency(s.vhe, true)],
-          ['Total HE', formatCurrency(s.totalHe, true)],
-          ['Aportes', formatCurrency(s.aportes, true)],
-          ['Adelantos', formatCurrency(s.adelantos, true)],
-          ['Aguinaldo', formatCurrency(s.aguinaldo, true)],
-          ['Bono No Rem.', formatCurrency(s.bonoNoRem, true)],
-          ['Bono Rem.', formatCurrency(s.bonoRem, true)],
-          ['Otros', formatCurrency(s.otros, true)],
-          ['Desc. Otros', s.descOtros || '—'],
-          ['Bruto', formatCurrency(s.bruto, true)],
-          ['Neto', formatCurrency(s.neto, true)]
-        ];
-        $('detail-body').innerHTML =
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:13px;">' +
-            pairs.map(function (p) {
-              return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(197,196,219,0.35);">' +
-                '<span style="color:var(--on-surface-variant);">' + escapeHtml(p[0]) + '</span>' +
-                '<span class="tabular-nums" style="font-weight:600;">' + escapeHtml(p[1]) + '</span>' +
-              '</div>';
-            }).join('') +
-          '</div>' +
-          (s.notas ? '<div class="summary-box" style="margin-top:16px;font-size:13px;"><span class="label-muted">Notas</span><p style="margin:4px 0 0;">' + escapeHtml(s.notas) + '</p></div>' : '') +
-          '<div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(197,196,219,0.5);">' +
-            '<label class="confirm-check"><input type="checkbox" id="sal-del-confirm"><span>Confirmo que deseo eliminar este recibo</span></label>' +
-            '<div style="display:flex;justify-content:flex-end;margin-top:8px;">' +
-              '<button type="button" class="btn btn-danger-outline" id="btn-del-salary" disabled>Eliminar registro</button>' +
-            '</div>' +
-          '</div>';
-        $('sal-del-confirm').onchange = function () {
-          $('btn-del-salary').disabled = !$('sal-del-confirm').checked;
-        };
-        $('btn-del-salary').onclick = function () {
-          $('btn-del-salary').disabled = true;
-          google.script.run
-            .withSuccessHandler(function () {
-              $('modal-detail').classList.remove('open');
-              showToast('Sueldo eliminado.', 'success');
-              loadSalaries(true);
-            })
-            .withFailureHandler(function (err) {
-              $('btn-del-salary').disabled = !$('sal-del-confirm').checked;
-              showToast('Error al eliminar sueldo: ' + (err && err.message ? err.message : err), 'danger');
-            })
-            .eliminarSueldo(s.periodo, s.rawFecha);
-        };
-        $('modal-detail').classList.add('open');
-      }
-
-      // ================= AUTOCOMPLETE =================
-
-      function selectCanonicalSuggestion(name) {
-        $('add-nombre').value = name;
-        $('add-nombre-err').style.display = 'none';
-        $('add-suggestions').classList.remove('open');
-        $('add-nombre').setAttribute('aria-expanded', 'false');
-        state.selectedMethod = getDefaultMethod(name);
-        $('add-medio-hint').textContent = 'Default: ' + state.selectedMethod;
-        renderMethodChips();
-        updateAddSummary();
-      }
-
-      function renderSuggestionList() {
-        var q = $('add-nombre').value.trim().toLowerCase();
-        var filtered = q ? state.suggestions.filter(function (s) { return s.toLowerCase().indexOf(q) !== -1; }) : state.suggestions;
-        state.sugFiltered = filtered;
-        if (state.sugIndex >= filtered.length) state.sugIndex = 0;
-
-        var ul = $('add-suggestions');
-        if (!filtered.length) {
-          ul.innerHTML = '<li style="padding:10px 12px;font-size:13px;color:var(--on-surface-variant);">Sin coincidencias en la hoja.</li>';
-        } else {
-          ul.innerHTML = filtered.map(function (item, idx) {
-            return '<li role="option"><button type="button" class="autocomplete-item ' + (idx === state.sugIndex ? 'highlighted' : '') + '" data-sug="' + escapeHtml(item) + '">' + escapeHtml(item) + '</button></li>';
-          }).join('');
-          ul.querySelectorAll('[data-sug]').forEach(function (btn) {
-            btn.onmousedown = function (e) {
-              e.preventDefault();
-              selectCanonicalSuggestion(btn.getAttribute('data-sug'));
-            };
-          });
-        }
-        ul.classList.add('open');
-        $('add-nombre').setAttribute('aria-expanded', 'true');
-        var activeItem = ul.querySelector('.autocomplete-item.highlighted');
-        if (activeItem && typeof activeItem.scrollIntoView === 'function') {
-          activeItem.scrollIntoView({ block: 'nearest' });
-        }
-      }
-
-      // ================= EVENT LISTENERS =================
-
-      function toggleMaModule() {
-        state.showMa = !state.showMa;
-        localStorage.setItem('boro_show_ma', state.showMa ? '1' : '0');
-        $('toggle-ma').classList.toggle('active-ma', state.showMa);
-        $('toggle-ma').textContent = state.showMa ? 'Ocultar Resumen MA' : 'Resumen MA';
-        renderMaSummary();
-      }
-
-      function toggleSueldosModule(scrollTo) {
-        state.showSueldos = !state.showSueldos;
-        localStorage.setItem('boro_show_sueldos', state.showSueldos ? '1' : '0');
-        $('toggle-sueldos').classList.toggle('active-ma', state.showSueldos);
-        $('toggle-sueldos').textContent = state.showSueldos ? 'Ocultar Sueldos' : 'Mostrar Sueldos';
-        $('mnav-sueldos').classList.toggle('active', state.showSueldos);
-        $('sueldos-section').classList.toggle('hidden', !state.showSueldos);
-        if (state.showSueldos) {
-          loadSalaries(false);
-          if (scrollTo) $('sueldos-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      function toggleNotasModule(scrollTo) {
-        state.showNotas = !state.showNotas;
-        localStorage.setItem('boro_show_notas', state.showNotas ? '1' : '0');
-        $('toggle-notas').classList.toggle('active', state.showNotas);
-        $('toggle-notas').textContent = state.showNotas ? 'Ocultar Notas' : 'Mostrar Notas';
-        $('mnav-notas').classList.toggle('active', state.showNotas);
-        $('notas-section').classList.toggle('hidden', !state.showNotas);
-        if (state.showNotas) {
-          loadNotes(false);
-          if (scrollTo) $('notas-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      $('btn-home').onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      $('mnav-inicio').onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      $('mnav-agregar').onclick = openAddTaxModal;
-      $('mnav-sueldos').onclick = function () {
-        if (!state.showSueldos) toggleSueldosModule(true);
-        else $('sueldos-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-      $('mnav-notas').onclick = function () {
-        if (!state.showNotas) toggleNotasModule(true);
-        else $('notas-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-
-      $('btn-refresh').onclick = function () {
-        loadTaxes(true);
-        loadSuggestions(true);
-        if (state.showSueldos) loadSalaries(true);
-        if (state.showNotas) loadNotes(true);
-      };
-
-      $('toggle-ma').onclick = toggleMaModule;
-      $('toggle-sueldos').onclick = function () { toggleSueldosModule(false); };
-      $('toggle-notas').onclick = function () { toggleNotasModule(false); };
-
-      $('tax-search').oninput = function (e) {
-        state.taxSearch = e.target.value;
-        $('btn-clear-tax-search').classList.toggle('hidden', !state.taxSearch);
-        renderTaxList();
-      };
-
-      $('btn-clear-tax-search').onclick = function () {
-        state.taxSearch = '';
-        $('tax-search').value = '';
-        $('btn-clear-tax-search').classList.add('hidden');
-        renderTaxList();
-      };
-
-      $('note-search').oninput = function (e) {
-        state.noteSearch = e.target.value;
-        renderNotasModule();
-      };
-
-      $('btn-show-all-taxes').onclick = function () {
-        state.showAllTaxes = true;
-        renderTaxList();
-      };
-
-      $('tax-chart-range').querySelectorAll('[data-range]').forEach(function (btn) {
-        btn.onclick = function () {
-          state.taxChartRange = btn.getAttribute('data-range');
-          $('tax-chart-range').querySelectorAll('[data-range]').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          renderTaxChart();
-        };
-      });
-
-      $('tax-chart-mode').querySelectorAll('[data-mode]').forEach(function (btn) {
-        btn.onclick = function () {
-          state.taxChartMode = btn.getAttribute('data-mode');
-          $('tax-chart-mode').querySelectorAll('[data-mode]').forEach(function (b) { b.classList.remove('active-primary'); });
-          btn.classList.add('active-primary');
-          renderTaxChart();
-        };
-      });
-
-      $('salary-chart-range').querySelectorAll('[data-srange]').forEach(function (btn) {
-        btn.onclick = function () {
-          state.salaryChartRange = btn.getAttribute('data-srange');
-          $('salary-chart-range').querySelectorAll('[data-srange]').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          renderSueldosModule();
-        };
-      });
-
-      $('btn-show-all-salaries').onclick = function () {
-        state.showAllSalaries = !state.showAllSalaries;
-        renderSueldosModule();
-      };
-
-      // Add Tax Modal wiring
-      $('btn-open-add-tax').onclick = openAddTaxModal;
-      $('btn-close-add').onclick = function () { $('modal-add-tax').classList.remove('open'); };
-      $('btn-cancel-add').onclick = function () { $('modal-add-tax').classList.remove('open'); };
-
-      $('add-nombre').onfocus = function () {
-        state.sugIndex = 0;
-        renderSuggestionList();
-      };
-      $('add-nombre').oninput = function () {
-        state.sugIndex = 0;
-        $('add-nombre-err').style.display = 'none';
-        renderSuggestionList();
-        updateAddSummary();
-      };
-      $('add-nombre').onkeydown = function (e) {
-        var ul = $('add-suggestions');
-        if (!ul.classList.contains('open')) {
-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') renderSuggestionList();
-          return;
-        }
-        if (e.key === 'ArrowDown' && state.sugFiltered.length) {
-          e.preventDefault();
-          state.sugIndex = (state.sugIndex + 1) % state.sugFiltered.length;
-          renderSuggestionList();
-        } else if (e.key === 'ArrowUp' && state.sugFiltered.length) {
-          e.preventDefault();
-          state.sugIndex = (state.sugIndex - 1 + state.sugFiltered.length) % state.sugFiltered.length;
-          renderSuggestionList();
-        } else if (e.key === 'Enter' && state.sugFiltered.length) {
-          e.preventDefault();
-          selectCanonicalSuggestion(state.sugFiltered[state.sugIndex]);
-        }
-      };
-      $('add-nombre').onblur = function () {
-        setTimeout(function () {
-          $('add-suggestions').classList.remove('open');
-          $('add-nombre').setAttribute('aria-expanded', 'false');
-          var val = $('add-nombre').value.trim();
-          var canonical = getMatchedSuggestion();
-          if (val && !canonical) {
-            $('add-nombre-err').textContent = 'Elegí un nombre exacto de la lista de la hoja.';
-            $('add-nombre-err').style.display = 'block';
-          } else if (canonical) {
-            $('add-nombre').value = canonical;
-            state.selectedMethod = getDefaultMethod(canonical);
-            renderMethodChips();
-          }
-          updateAddSummary();
-        }, 140);
-      };
-
-      $('add-monto').oninput = updateAddSummary;
-      $('add-fecha').onchange = updateAddSummary;
-      $('add-confirm').onchange = updateAddSummary;
-
-      $('add-tax-form').onsubmit = function (e) {
-        e.preventDefault();
-        var canonical = getMatchedSuggestion();
-        var fecha = $('add-fecha').value;
-        var amt = parseCeilInt($('add-monto').value);
-        if (!canonical || !fecha || amt <= 0 || !$('add-confirm').checked) return;
-
-        $('btn-submit-add').disabled = true;
-        $('btn-submit-add').textContent = 'Guardando...';
-        google.script.run
-          .withSuccessHandler(function () {
-            $('modal-add-tax').classList.remove('open');
-            $('btn-submit-add').textContent = 'Guardar';
-            showToast(canonical + ' guardado como pendiente.', 'success');
-            loadTaxes(true);
-          })
-          .withFailureHandler(function (err) {
-            $('btn-submit-add').disabled = false;
-            $('btn-submit-add').textContent = 'Guardar';
-            showToast('Error al guardar: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .agregarImpuesto(canonical, fecha, String(amt), state.selectedMethod);
-      };
-
-      // Pay Modal wiring
-      $('btn-close-pay').onclick = function () { $('modal-pay-tax').classList.remove('open'); };
-      $('btn-cancel-pay').onclick = function () { $('modal-pay-tax').classList.remove('open'); };
-      $('pay-confirm').onchange = function () { $('btn-submit-pay').disabled = !$('pay-confirm').checked; };
-      $('btn-submit-pay').onclick = function () {
-        var t = state.payTarget;
-        if (!t || !$('pay-confirm').checked) return;
-        $('btn-submit-pay').disabled = true;
-        $('btn-submit-pay').textContent = 'Registrando...';
-        google.script.run
-          .withSuccessHandler(function () {
-            $('modal-pay-tax').classList.remove('open');
-            $('btn-submit-pay').textContent = 'Marcar pagado';
-            showToast(t.name + ' marcado como pagado.', 'success');
-            loadTaxes(true);
-          })
-          .withFailureHandler(function (err) {
-            $('btn-submit-pay').disabled = false;
-            $('btn-submit-pay').textContent = 'Marcar pagado';
-            showToast('Error: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .marcarComoPagado(t.name, t.rawDate, t.rawAmount || String(t.amount), t.rawMethod || t.method);
-      };
-
-      // Detail modal close
-      $('btn-close-detail').onclick = function () { $('modal-detail').classList.remove('open'); };
-
-      // Salary Form wiring
-      $('btn-toggle-salary-form').onclick = function () {
-        $('salary-form').classList.toggle('hidden');
-        if (!$('s-fecha').value) $('s-fecha').value = getTodayISO();
-      };
-      $('btn-cancel-salary').onclick = function () { $('salary-form').classList.add('hidden'); };
-      $('s-confirm').onchange = function () { $('btn-save-salary').disabled = !$('s-confirm').checked; };
-      $('salary-form').onsubmit = function (e) {
-        e.preventDefault();
-        var payload = {
-          periodo: $('s-periodo').value.trim(),
-          fecha: $('s-fecha').value,
-          basico: parseFloat($('s-basico').value) || 0,
-          horasSemanales: $('s-horas').value,
-          aumento: '',
-          antiguedadPorc: $('s-antig').value,
-          horasExtrasCant: $('s-he-cant').value,
-          valorHoraExtra: parseFloat($('s-he-val').value) || 0,
-          aportes: parseFloat($('s-aportes').value) || 0,
-          adelantos: parseFloat($('s-adelantos').value) || 0,
-          aguinaldo: parseFloat($('s-aguinaldo').value) || 0,
-          bonoNoRem: parseFloat($('s-bono-norem').value) || 0,
-          bonoRem: parseFloat($('s-bono-rem').value) || 0,
-          otros: parseFloat($('s-otros').value) || 0,
-          otrosDesc: $('s-otros-desc').value.trim(),
-          notas: $('s-notas').value.trim()
-        };
-        if (!payload.periodo || !payload.fecha || !payload.basico) {
-          showToast('Período, fecha y básico son obligatorios.', 'warning');
-          return;
-        }
-        $('btn-save-salary').disabled = true;
-        $('btn-save-salary').textContent = 'Guardando...';
-        google.script.run
-          .withSuccessHandler(function () {
-            $('salary-form').reset();
-            $('s-horas').value = '35';
-            $('s-antig').value = '0';
-            $('s-he-cant').value = '0';
-            $('btn-save-salary').textContent = 'Guardar sueldo';
-            $('salary-form').classList.add('hidden');
-            showToast('Sueldo guardado correctamente.', 'success');
-            loadSalaries(true);
-          })
-          .withFailureHandler(function (err) {
-            $('btn-save-salary').disabled = false;
-            $('btn-save-salary').textContent = 'Guardar sueldo';
-            showToast('Error al guardar sueldo: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .guardarSueldo(payload);
-      };
-
-      // Note Form wiring
-      $('note-form').onsubmit = function (e) {
-        e.preventDefault();
-        var title = $('note-title').value.trim();
-        var content = $('note-content').value.trim();
-        if (!title || !content) {
-          showToast('Completá título y contenido.', 'warning');
-          return;
-        }
-        $('btn-save-note').disabled = true;
-        $('btn-save-note').textContent = 'Guardando...';
-        google.script.run
-          .withSuccessHandler(function () {
-            $('btn-save-note').disabled = false;
-            $('btn-save-note').textContent = 'Guardar nota';
-            $('note-form').reset();
-            showToast('Nota guardada.', 'success');
-            loadNotes(true);
-          })
-          .withFailureHandler(function (err) {
-            $('btn-save-note').disabled = false;
-            $('btn-save-note').textContent = 'Guardar nota';
-            showToast('Error al guardar nota: ' + (err && err.message ? err.message : err), 'danger');
-          })
-          .guardarNota(title, content);
-      };
-
-      // Backdrop, Escape & Offline events
-      ['modal-add-tax', 'modal-pay-tax', 'modal-detail'].forEach(function (id) {
-        $(id).onclick = function (e) {
-          if (e.target === $(id)) $(id).classList.remove('open');
-        };
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          ['modal-add-tax', 'modal-pay-tax', 'modal-detail'].forEach(function (id) {
-            $(id).classList.remove('open');
-          });
-        }
-      });
-      window.addEventListener('online', function () {
-        $('offline-banner').classList.add('hidden');
-        loadTaxes(true);
-      });
-      window.addEventListener('offline', function () {
-        $('offline-banner').classList.remove('hidden');
-      });
-      if (typeof navigator !== 'undefined' && !navigator.onLine) {
-        $('offline-banner').classList.remove('hidden');
-      }
-
-      // Boot
-      if (typeof google === 'undefined' || !google.script || !google.script.run) {
-        $('hero-container').innerHTML =
-          '<p class="label-muted">Entorno Apps Script requerido</p>' +
-          '<p style="margin:12px 0 0;font-size:16px;color:var(--on-surface-variant);">Este archivo está listo para ejecutarse dentro de Google Apps Script mediante <code>google.script.run</code>.</p>';
+      if (!state.taxes.length) {
+        tbody.innerHTML = '';
+        table.style.display = 'none';
+        empty.style.display = 'block';
+        updateTaxStats();
         return;
       }
 
-      if (state.showMa) {
-        $('toggle-ma').classList.add('active-ma');
-        $('toggle-ma').textContent = 'Ocultar Resumen MA';
+      table.style.display = 'table';
+      empty.style.display = 'none';
+
+      let pending = 0, paid = 0, overdue = 0, totalPending = 0;
+      const today = new Date(); today.setHours(0,0,0,0);
+
+      tbody.innerHTML = state.taxes.map(row => {
+        const [name, due, amount, medium, status] = row;
+        const monto = parseAmount(amount);
+        let badgeClass = 'status-pending', badgeText = 'PENDIENTE';
+        const dueDate = parseDate(due);
+        if (status === 'PAGADO') { badgeClass = 'status-paid'; badgeText = 'PAGADO'; paid++; }
+        else if (dueDate < today) { badgeClass = 'status-overdue'; badgeText = 'VENCIDO'; overdue++; pending++; totalPending += monto; }
+        else { pending++; totalPending += monto; }
+
+        return `<tr>
+          <td>${escapeHtml(name)}</td>
+          <td>${escapeHtml(due)}</td>
+          <td class="tabular-nums">${fmt(monto)}</td>
+          <td>${escapeHtml(medium)}</td>
+          <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+          <td>
+            ${status !== 'PAGADO' ? `<button class="btn-icon" onclick="markPaid('${escapeJs(name)}','${escapeJs(due)}','${escapeJs(amount)}','${escapeJs(medium)}')" aria-label="Marcar como pagado"><span class="material-symbols-outlined">check_circle</span></button>` : ''}
+            <button class="btn-icon danger" onclick="confirmDeleteTax('${escapeJs(name)}','${escapeJs(due)}','${escapeJs(amount)}','${escapeJs(medium)}')" aria-label="Eliminar"><span class="material-symbols-outlined">delete</span></button>
+          </td>
+        </tr>`;
+      }).join('');
+
+      updateTaxStats(pending, paid, overdue, totalPending);
+    }
+
+    function updateTaxStats(pending = 0, paid = 0, overdue = 0, total = 0) {
+      if (!pending && !paid && !overdue && !total) {
+        const today = new Date(); today.setHours(0,0,0,0);
+        state.taxes.forEach(row => {
+          const [, due, amount, , status] = row;
+          const monto = parseAmount(amount);
+          const dueDate = parseDate(due);
+          if (status === 'PAGADO') paid++;
+          else if (dueDate < today) { overdue++; pending++; total += monto; }
+          else { pending++; total += monto; }
+        });
       }
-      if (state.showSueldos) {
-        $('toggle-sueldos').classList.add('active-ma');
-        $('toggle-sueldos').textContent = 'Ocultar Sueldos';
-        $('mnav-sueldos').classList.add('active');
-        $('sueldos-section').classList.remove('hidden');
-        loadSalaries(false);
-      }
-      if (state.showNotas) {
-        $('toggle-notas').classList.add('active');
-        $('toggle-notas').textContent = 'Ocultar Notas';
-        $('mnav-notas').classList.add('active');
-        $('notas-section').classList.remove('hidden');
-        loadNotes(false);
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statPaid').textContent = paid;
+      document.getElementById('statOverdue').textContent = overdue;
+      document.getElementById('statTotalPending').textContent = fmt(total);
+    }
+
+    function openAddTaxModal() {
+      document.getElementById('formAddTax').reset();
+      document.getElementById('taxDueDate').valueAsDate = new Date();
+      const btn = document.querySelector('#modalAddTax .btn-primary');
+      if (btn) { btn.disabled = false; btn.textContent = 'Guardar'; }
+      clearError('taxError');
+      openModal('modalAddTax');
+      setTimeout(() => document.getElementById('taxName').focus(), 100);
+    }
+
+    function saveTax(e) {
+      if (e) e.preventDefault();
+      const name = document.getElementById('taxName').value.trim();
+      const due = document.getElementById('taxDueDate').value;
+      const amount = document.getElementById('taxAmount').value;
+      const medium = document.getElementById('taxMedium').value;
+      if (!name || !due || !amount || !medium) { showError('taxError', 'Completa todos los campos obligatorios'); return false; }
+      const btn = document.querySelector('#modalAddTax .btn-primary');
+      btn.disabled = true; btn.textContent = 'Guardando...';
+      google.script.run
+        .withSuccessHandler(() => { btn.disabled = false; btn.textContent = 'Guardar'; closeModal('modalAddTax'); loadTaxes(); showToast('Impuesto guardado', 'success'); })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'Guardar'; showError('taxError', err.message || 'Error al guardar'); })
+        .agregarImpuesto(name, due, amount, medium);
+      return false;
+    }
+
+    function markPaid(name, due, amount, medium) {
+      google.script.run
+        .withSuccessHandler(() => { loadTaxes(); showToast('Marcado como pagado', 'success'); })
+        .withFailureHandler(err => showToast(err.message || 'Error', 'error'))
+        .marcarComoPagado(name, due, amount, medium);
+    }
+
+    function confirmDeleteTax(name, due, amount, medium) {
+      state.pendingDelete = { type: 'tax', name, due, amount, medium };
+      document.getElementById('confirmMessage').textContent = '¿Eliminar "' + name + '" (' + due + ') - ' + fmt(parseAmount(amount)) + '?';
+      document.getElementById('confirmActionBtn').onclick = executeDelete;
+      openModal('modalConfirm');
+    }
+
+    // ===== SUELDOS =====
+    function loadSalaries() {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(data => {
+            state.salaries = data || [];
+            renderSalaries();
+            resolve();
+          })
+          .withFailureHandler(err => { console.error(err); reject(err); })
+          .obtenerSueldos();
+      });
+    }
+
+    function renderSalaries() {
+      const tbody = document.getElementById('salaryBody');
+      const empty = document.getElementById('salaryEmpty');
+      const table = document.getElementById('salaryTable');
+
+      if (!state.salaries.length) {
+        tbody.innerHTML = '';
+        table.style.display = 'none';
+        empty.style.display = 'block';
+        updateSalaryStats();
+        return;
       }
 
-      loadTaxes(false);
-      loadSuggestions(false);
-    })();
+      table.style.display = 'table';
+      empty.style.display = 'none';
+
+      tbody.innerHTML = state.salaries.map(row => {
+        const [periodo, fecha, basico, hsSem, aumento, antPorc, antDol, hsExt, valHE, totHE, aportes, adelantos, aguinaldo, bonoNoRem, bonoRem, otros, otrosDesc, bruto, neto, notas] = row;
+        return `<tr>
+          <td>${escapeHtml(periodo)}</td>
+          <td>${escapeHtml(fecha)}</td>
+          <td class="tabular-nums">${fmtNum(basico)}</td>
+          <td class="tabular-nums">${hsSem}</td>
+          <td>${escapeHtml(aumento)}</td>
+          <td class="tabular-nums">${antPorc}%</td>
+          <td class="tabular-nums">${fmtNum(antDol)}</td>
+          <td class="tabular-nums">${hsExt}</td>
+          <td class="tabular-nums">${fmtNum(valHE)}</td>
+          <td class="tabular-nums">${fmtNum(totHE)}</td>
+          <td class="tabular-nums">${fmtNum(aportes)}</td>
+          <td class="tabular-nums">${fmtNum(adelantos)}</td>
+          <td class="tabular-nums">${fmtNum(aguinaldo)}</td>
+          <td class="tabular-nums">${fmtNum(bonoNoRem)}</td>
+          <td class="tabular-nums">${fmtNum(bonoRem)}</td>
+          <td class="tabular-nums">${fmtNum(otros)}</td>
+          <td>${escapeHtml(otrosDesc)}</td>
+          <td class="tabular-nums positive">${fmtNum(bruto)}</td>
+          <td class="tabular-nums positive">${fmtNum(neto)}</td>
+          <td>${escapeHtml(notas)}</td>
+          <td><button class="btn-icon danger" onclick="confirmDeleteSalary('${escapeJs(periodo)}','${escapeJs(fecha)}')" aria-label="Eliminar"><span class="material-symbols-outlined">delete</span></button></td>
+        </tr>`;
+      }).join('');
+
+      updateSalaryStats();
+    }
+
+    function updateSalaryStats() {
+      if (!hasAppsScript()) return;
+      google.script.run
+        .withSuccessHandler(stats => {
+          document.getElementById('statAvgNeto').textContent = fmt(stats.promedioNeto || 0);
+          document.getElementById('statYearTotal').textContent = fmt(stats.totalAnual || 0);
+          document.getElementById('statMaxNeto').textContent = fmt(stats.maxNeto || 0) + (stats.maxPeriodo ? ' (' + stats.maxPeriodo + ')' : '');
+          document.getElementById('statAntiguedad').textContent = (stats.antiguedadActual || 0) + '%';
+        })
+        .obtenerEstadisticasSueldos();
+    }
+
+    function openAddSalaryModal() {
+      document.getElementById('formAddSalary').reset();
+      document.getElementById('salaryDate').valueAsDate = new Date();
+      const btn = document.querySelector('#modalAddSalary .btn-primary');
+      if (btn) { btn.disabled = false; btn.textContent = 'Guardar'; }
+      clearError('salaryError');
+      openModal('modalAddSalary');
+      setTimeout(() => document.getElementById('salaryPeriod').focus(), 100);
+    }
+
+    function saveSalary(e) {
+      if (e) e.preventDefault();
+      const data = {
+        periodo: document.getElementById('salaryPeriod').value.trim(),
+        fecha: document.getElementById('salaryDate').value,
+        basico: document.getElementById('salaryBasico').value,
+        horasSemanales: document.getElementById('salaryHsSemanales').value,
+        aumento: document.getElementById('salaryAumento').value.trim(),
+        antiguedadPorc: document.getElementById('salaryAntiguedad').value,
+        horasExtrasCant: document.getElementById('salaryHsExtras').value,
+        valorHoraExtra: document.getElementById('salaryValHoraExtra').value,
+        aportes: document.getElementById('salaryAportes').value,
+        adelantos: document.getElementById('salaryAdelantos').value,
+        aguinaldo: document.getElementById('salaryAguinaldo').value,
+        bonoNoRem: document.getElementById('salaryBonoNoRem').value,
+        bonoRem: document.getElementById('salaryBonoRem').value,
+        otros: document.getElementById('salaryOtros').value,
+        otrosDesc: document.getElementById('salaryOtrosDesc').value.trim(),
+        notas: document.getElementById('salaryNotas').value.trim()
+      };
+      if (!data.periodo || !data.fecha || !data.basico) { showError('salaryError', 'Período, fecha y sueldo básico son obligatorios'); return false; }
+      const btn = document.querySelector('#modalAddSalary .btn-primary');
+      btn.disabled = true; btn.textContent = 'Guardando...';
+      google.script.run
+        .withSuccessHandler(() => { btn.disabled = false; btn.textContent = 'Guardar'; closeModal('modalAddSalary'); loadSalaries(); showToast('Liquidación guardada', 'success'); })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'Guardar'; showError('salaryError', err.message || 'Error al guardar'); })
+        .guardarSueldo(data);
+      return false;
+    }
+
+    function confirmDeleteSalary(periodo, fecha) {
+      state.pendingDelete = { type: 'salary', periodo, fecha };
+      document.getElementById('confirmMessage').textContent = '¿Eliminar liquidación "' + periodo + '" del ' + fecha + '?';
+      document.getElementById('confirmActionBtn').onclick = executeDelete;
+      openModal('modalConfirm');
+    }
+
+    function migrarSueldos() {
+      if (!confirm('Esto borrará los datos actuales de Sueldos y cargará el histórico 2017-2026. ¿Continuar?')) return;
+      showToast('Migrando histórico...', 'info');
+      google.script.run
+        .withSuccessHandler(() => { loadSalaries(); showToast('Histórico migrado (120 registros)', 'success'); })
+        .withFailureHandler(err => showToast(err.message || 'Error en migración', 'error'))
+        .migrarTodosLosSueldos();
+    }
+
+    // ===== NOTAS =====
+    function loadNotes() {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(data => {
+            state.notes = (data || []).map(n => ({ titulo: n[0], contenido: n[1], fecha: n[2], id: n[3] }));
+            renderNotes();
+            updateTagFilter();
+            resolve();
+          })
+          .withFailureHandler(err => { console.error(err); reject(err); })
+          .obtenerNotas();
+      });
+    }
+
+    function renderNotes(filter = '', tagFilter = '') {
+      const list = document.getElementById('notesList');
+      const empty = document.getElementById('notesEmpty');
+      const search = filter.toLowerCase();
+      const tag = tagFilter.toLowerCase();
+
+      const filtered = state.notes.filter(n => {
+        const haystack = (n.titulo + ' ' + n.contenido + ' ' + n.fecha).toLowerCase();
+        const matchSearch = !search || haystack.includes(search);
+        const matchTag = !tag || (n.contenido || '').toLowerCase().includes('#' + tag) || (n.titulo || '').toLowerCase().includes('#' + tag);
+        return matchSearch && matchTag;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      list.innerHTML = filtered.map(note => {
+        const tags = extractTags(note.contenido + ' ' + note.titulo);
+        return `<div class="note-card">
+          <div class="note-header">
+            <h3 class="note-title">${escapeHtml(note.titulo)}</h3>
+            <span class="note-meta">${escapeHtml(note.fecha)}</span>
+          </div>
+          ${note.contenido ? `<div class="note-content">${escapeHtml(note.contenido)}</div>` : ''}
+          ${tags.length ? `<div class="note-tags">${tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+            <button class="btn-icon danger" onclick="confirmDeleteNote('${escapeJs(note.titulo)}','${escapeJs(note.contenido)}','${escapeJs(note.fecha)}')" aria-label="Eliminar nota"><span class="material-symbols-outlined">delete</span></button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function extractTags(text) {
+      const matches = text.match(/#(\w+)/g);
+      return matches ? [...new Set(matches.map(m => m.slice(1)))] : [];
+    }
+
+    function updateTagFilter() {
+      const allTags = new Set();
+      state.notes.forEach(n => extractTags(n.titulo + ' ' + n.contenido).forEach(t => allTags.add(t)));
+      const select = document.getElementById('notesTagFilter');
+      const current = select.value;
+      select.innerHTML = '<option value="">Todas las etiquetas</option>';
+      [...allTags].sort().forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t; opt.textContent = '#' + t;
+        select.appendChild(opt);
+      });
+      select.value = current;
+    }
+
+    function openAddNoteModal() {
+      document.getElementById('formAddNote').reset();
+      const btn = document.querySelector('#modalAddNote .btn-primary');
+      if (btn) { btn.disabled = false; btn.textContent = 'Guardar'; }
+      clearError('noteError');
+      openModal('modalAddNote');
+      setTimeout(() => document.getElementById('noteTitle').focus(), 100);
+    }
+
+    function saveNote(e) {
+      if (e) e.preventDefault();
+      const titulo = document.getElementById('noteTitle').value.trim();
+      const contenido = document.getElementById('noteContent').value.trim();
+      if (!titulo) { showError('noteError', 'El título es obligatorio'); return false; }
+      const btn = document.querySelector('#modalAddNote .btn-primary');
+      btn.disabled = true; btn.textContent = 'Guardando...';
+      google.script.run
+        .withSuccessHandler(() => { btn.disabled = false; btn.textContent = 'Guardar'; closeModal('modalAddNote'); loadNotes(); showToast('Nota guardada', 'success'); })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'Guardar'; showError('noteError', err.message || 'Error al guardar'); })
+        .guardarNota(titulo, contenido);
+      return false;
+    }
+
+    function confirmDeleteNote(titulo, contenido, fecha) {
+      state.pendingDelete = { type: 'note', titulo, contenido, fecha };
+      document.getElementById('confirmMessage').textContent = '¿Eliminar nota "' + titulo + '"?';
+      document.getElementById('confirmActionBtn').onclick = executeDelete;
+      openModal('modalConfirm');
+    }
+
+    document.getElementById('notesSearch').addEventListener('input', e => renderNotes(e.target.value, document.getElementById('notesTagFilter').value));
+    document.getElementById('notesTagFilter').addEventListener('change', e => renderNotes(document.getElementById('notesSearch').value, e.target.value));
+
+    // ===== CALCULADORA =====
+    function loadCalcHistory() {
+      try {
+        const saved = localStorage.getItem('calcHistory');
+        if (saved) { state.calcHistory = JSON.parse(saved); renderCalcHistory(); }
+      } catch (e) { console.warn('No se pudo cargar historial calculadora'); }
+    }
+
+    function saveCalcHistory() {
+      try { localStorage.setItem('calcHistory', JSON.stringify(state.calcHistory.slice(-50))); } catch (e) {}
+    }
+
+    function renderCalcHistory() {
+      const el = document.getElementById('calcHistory');
+      if (!state.calcHistory.length) {
+        el.innerHTML = `<div class="empty-state" style="padding: 40px 20px;">
+          <span class="material-symbols-outlined">history</span>
+          <h3>Sin historial</h3>
+          <p>Los cálculos aparecerán aquí</p>
+        </div>`;
+        return;
+      }
+      el.innerHTML = state.calcHistory.slice().reverse().map(item => `
+        <div style="padding: 12px; border-bottom: 1px solid var(--outline-variant); display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 13px; color: var(--on-surface-muted); font-family: monospace;">${escapeHtml(item.expr)}</div>
+            <div style="font-size: 16px; font-weight: 600; color: var(--on-surface); font-family: monospace;">${escapeHtml(item.result)}</div>
+          </div>
+          <span style="font-size: 11px; color: var(--on-surface-muted);">${escapeHtml(item.time)}</span>
+        </div>`).join('');
+    }
+
+    function safeEvalCalc(raw) {
+      const source = String(raw || '').trim();
+      if (!source) throw new Error('Expresión vacía');
+
+      const tokens = [];
+      let i = 0;
+      while (i < source.length) {
+        const ch = source[i];
+        if (ch === ' ' || ch === '\t') {
+          i++;
+        } else if ((ch >= '0' && ch <= '9') || ch === '.') {
+          let numStr = '';
+          let dotCount = 0;
+          while (i < source.length && ((source[i] >= '0' && source[i] <= '9') || source[i] === '.')) {
+            if (source[i] === '.') dotCount++;
+            if (dotCount > 1) throw new Error('Número inválido');
+            numStr += source[i];
+            i++;
+          }
+          if (numStr === '.') throw new Error('Número inválido');
+          tokens.push({ type: 'num', value: parseFloat(numStr) });
+        } else if (ch === '+' || ch === '-' || ch === '*' || ch === '/' || ch === '%' || ch === '(' || ch === ')') {
+          tokens.push({ type: 'op', value: ch });
+          i++;
+        } else {
+          throw new Error('Carácter inválido');
+        }
+      }
+
+      let pos = 0;
+      function peek() { return tokens[pos] || null; }
+      function consume() { return tokens[pos++]; }
+
+      function parseExpr() {
+        let left = parseTerm();
+        let leftVal = left.value;
+        while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+          const op = consume().value;
+          const right = parseTerm();
+          const rightVal = right.isPct ? leftVal * right.value : right.value;
+          leftVal = op === '+' ? leftVal + rightVal : leftVal - rightVal;
+        }
+        return { value: leftVal, isPct: false };
+      }
+
+      function parseTerm() {
+        let left = parseFactor();
+        let val = left.value;
+        let isPct = left.isPct;
+        while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+          const op = consume().value;
+          const right = parseFactor();
+          if (op === '/') {
+            if (right.value === 0) throw new Error('División por cero');
+            val = val / right.value;
+          } else {
+            val = val * right.value;
+          }
+          isPct = false;
+        }
+        return { value: val, isPct: isPct };
+      }
+
+      function parseFactor() {
+        const tok = peek();
+        if (!tok) throw new Error('Expresión incompleta');
+        if (tok.type === 'op' && (tok.value === '+' || tok.value === '-')) {
+          const sign = consume().value === '-' ? -1 : 1;
+          const inner = parseFactor();
+          return { value: sign * inner.value, isPct: inner.isPct };
+        }
+        let primary;
+        if (tok.type === 'op' && tok.value === '(') {
+          consume();
+          primary = parseExpr();
+          if (!peek() || peek().value !== ')') throw new Error('Paréntesis sin cerrar');
+          consume();
+        } else if (tok.type === 'num') {
+          consume();
+          primary = { value: tok.value, isPct: false };
+        } else {
+          throw new Error('Token inesperado');
+        }
+        let isPct = primary.isPct;
+        let val = primary.value;
+        while (peek() && peek().type === 'op' && peek().value === '%') {
+          consume();
+          val = val / 100;
+          isPct = true;
+        }
+        return { value: val, isPct: isPct };
+      }
+
+      const res = parseExpr();
+      if (pos !== tokens.length || !isFinite(res.value)) {
+        throw new Error('Expresión inválida');
+      }
+      return res.value;
+    }
+
+    function calcAppend(val) {
+      state.calcExpression += val;
+      const expr = state.calcExpression.split('*').join('×').split('/').join('÷');
+      document.getElementById('calcExpression').textContent = expr;
+      try {
+        const result = safeEvalCalc(state.calcExpression);
+        state.calcResult = result;
+        document.getElementById('calcResult').textContent = fmtNum(result);
+      } catch (e) {
+        document.getElementById('calcResult').textContent = '0';
+      }
+    }
+
+    function calcClear() {
+      state.calcExpression = '';
+      state.calcResult = '0';
+      document.getElementById('calcExpression').textContent = '';
+      document.getElementById('calcResult').textContent = '0';
+    }
+
+    function calcBackspace() {
+      state.calcExpression = state.calcExpression.slice(0, -1);
+      const expr = state.calcExpression.split('*').join('×').split('/').join('÷');
+      document.getElementById('calcExpression').textContent = expr;
+      try {
+        const result = state.calcExpression ? safeEvalCalc(state.calcExpression) : 0;
+        state.calcResult = result;
+        document.getElementById('calcResult').textContent = fmtNum(result);
+      } catch (e) {
+        document.getElementById('calcResult').textContent = '0';
+      }
+    }
+
+    function calcEquals() {
+      try {
+        const result = safeEvalCalc(state.calcExpression);
+        const expr = state.calcExpression.split('*').join('×').split('/').join('÷');
+        const entry = {
+          expr: expr,
+          result: fmtNum(result),
+          time: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+        };
+        state.calcHistory.push(entry);
+        saveCalcHistory();
+        renderCalcHistory();
+        state.calcExpression = String(result);
+        state.calcResult = fmtNum(result);
+        document.getElementById('calcExpression').textContent = entry.expr + ' =';
+        document.getElementById('calcResult').textContent = state.calcResult;
+      } catch (e) {
+        document.getElementById('calcResult').textContent = 'Error';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('section-calculadora').classList.contains('active')) {
+        if (e.key >= '0' && e.key <= '9') calcAppend(e.key);
+        else if (e.key === '.') calcAppend('.');
+        else if (e.key === '+') calcAppend('+');
+        else if (e.key === '-') calcAppend('-');
+        else if (e.key === '*') calcAppend('*');
+        else if (e.key === '/') { e.preventDefault(); calcAppend('/'); }
+        else if (e.key === '%') calcAppend('%');
+        else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calcEquals(); }
+        else if (e.key === 'Escape') calcClear();
+        else if (e.key === 'Backspace') calcBackspace();
+      }
+    });
+
+    // ===== ELIMINACIÓN GENERAL =====
+    function executeDelete() {
+      const d = state.pendingDelete;
+      if (!d) return;
+      const btn = document.getElementById('confirmActionBtn');
+      let promise;
+      if (d.type === 'tax') promise = new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).marcarComoPagado(d.name, d.due, d.amount, d.medium));
+      else if (d.type === 'salary') promise = new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).eliminarSueldo(d.periodo, d.fecha));
+      else if (d.type === 'note') promise = new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).eliminarNota(d.titulo, d.contenido, d.fecha));
+      if (!promise) return;
+
+      if (btn) btn.disabled = true;
+      promise.then(() => {
+        if (btn) btn.disabled = false;
+        closeModal('modalConfirm');
+        showToast(d.type === 'tax' ? 'Marcado como pagado' : 'Eliminado', 'success');
+        if (d.type === 'tax') loadTaxes();
+        else if (d.type === 'salary') loadSalaries();
+        else if (d.type === 'note') loadNotes();
+        state.pendingDelete = null;
+      }).catch(err => {
+        if (btn) btn.disabled = false;
+        showToast((err && err.message) || 'Error al eliminar', 'error');
+      });
+    }
+
+    // ===== UTILIDADES FECHA/ESCAPE =====
+    function parseDate(str) {
+      if (!str) return new Date(0);
+      const parts = str.split('/');
+      if (parts.length === 3) return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
+      return new Date(str);
+    }
+
+    function escapeHtml(text) {
+      if (text == null) return '';
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function escapeJs(text) {
+      if (text == null) return '';
+      const bs = String.fromCharCode(92);
+      return String(text)
+        .split(bs).join(bs + 'u005C')
+        .split("'").join(bs + 'u0027')
+        .split('"').join(bs + 'u0022')
+        .split('&').join(bs + 'u0026')
+        .split('<').join(bs + 'u003C')
+        .split('>').join(bs + 'u003E')
+        .split('\n').join(bs + 'u000A')
+        .split('\r').join(bs + 'u000D');
+    }
+
+    // ===== ONLINE/OFFLINE =====
+    window.addEventListener('online', () => { document.getElementById('offlineBanner').style.display = 'none'; showToast('Conexión restablecida', 'success'); loadAll(); });
+    window.addEventListener('offline', () => { document.getElementById('offlineBanner').style.display = 'block'; });
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', loadAll);
   </script>
 </body>
 </html>
